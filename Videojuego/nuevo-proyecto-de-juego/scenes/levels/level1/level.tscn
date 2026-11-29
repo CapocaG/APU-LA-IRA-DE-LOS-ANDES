@@ -58,6 +58,8 @@
 [ext_resource type="PackedScene" uid="uid://bl5fvq8cwjac5" path="res://scenes/ui/dialogue_panel.tscn" id="53_cfbos"]
 [ext_resource type="AudioStream" uid="uid://cgbmk5p5f081a" path="res://Assets/audio/music/level.ogg" id="53_kin6j"]
 [ext_resource type="PackedScene" uid="uid://ddcm3ocyea7n7" path="res://scenes/npcs/curandera_apu.tscn" id="53_mom56"]
+[ext_resource type="PackedScene" uid="uid://dlvgaavtmqxlj" path="res://scenes/player/power_up.tscn" id="59_80n8e"]
+[ext_resource type="Script" uid="uid://xcq5qd6bexml" path="res://scripts/network/lan_coordinator.gd" id="60_iwlfy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i166f"]
 texture = ExtResource("1_nbgty")
@@ -1969,3 +1971,16 @@ stream = ExtResource("53_kin6j")
 volume_db = -6.0
 autoplay = true
 bus = &"Music"
+
+[node name="CocaInicio" parent="." unique_id=2069332180 instance=ExtResource("59_80n8e")]
+position = Vector2(200, 130)
+
+[node name="CocaCamino" parent="." unique_id=1683362790 instance=ExtResource("59_80n8e")]
+position = Vector2(-230, -180)
+
+[node name="LanCoordinator" type="Node2D" parent="." unique_id=1147011427]
+script = ExtResource("60_iwlfy")
+
+[node name="Players" type="Node2D" parent="LanCoordinator" unique_id=876296671]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="LanCoordinator" unique_id=1447480140]

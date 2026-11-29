@@ -22,6 +22,8 @@ var bonus_max_hp: int = 0
 var bonus_max_energy: float = 0.0
 
 var selected_slot: int = 0
+var collected_pickups: Dictionary = {}
+var altar_restored: bool = false
 
 var inventory: Dictionary = {
 	"COCA": 0,
@@ -72,6 +74,18 @@ func _has_no_items() -> bool:
 			return false
 	return true
 
+func can_restore_altar() -> bool:
+	return not altar_restored and int(inventory.get("FRAGMENTO_DE_ILLAPA", 0)) > 0 and int(inventory.get("ESCAMA_DE_AMARU", 0)) > 0
+
+func restore_altar() -> bool:
+	if not can_restore_altar():
+		return false
+	inventory["FRAGMENTO_DE_ILLAPA"] -= 1
+	inventory["ESCAMA_DE_AMARU"] -= 1
+	altar_restored = true
+	inventory_changed.emit(inventory)
+	return true
+
 func reset_run() -> void:
 	level = 1
 	experience = 0
@@ -80,6 +94,8 @@ func reset_run() -> void:
 	bonus_max_hp = 0
 	bonus_max_energy = 0.0
 	selected_slot = 0
+	collected_pickups.clear()
+	altar_restored = false
 	for key in inventory.keys():
 		inventory[key] = 0
 	inventory_changed.emit(inventory)

@@ -93,6 +93,32 @@ text = "Continuar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LAN" type="TextureButton" parent="VBoxContainer" unique_id=760258868]
+custom_minimum_size = Vector2(280, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("1_c2n5p")
+texture_pressed = ExtResource("2_w6y0u")
+texture_hover = ExtResource("3_cx0sj")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/LAN" unique_id=835856780]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("4_w6y0u")
+theme_override_font_sizes/font_size = 30
+text = "Multijugador LAN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Opciones" type="TextureButton" parent="VBoxContainer" unique_id=1683772081]
 custom_minimum_size = Vector2(280, 70)
 layout_mode = 2
@@ -154,5 +180,6 @@ stream = ExtResource("8_qmr2i")
 
 [connection signal="pressed" from="VBoxContainer/NuevoJuego" to="." method="_on_nuevo_juego_pressed"]
 [connection signal="pressed" from="VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="VBoxContainer/LAN" to="." method="_on_lan_pressed"]
 [connection signal="pressed" from="VBoxContainer/Opciones" to="." method="_on_opciones_pressed"]
 [connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]

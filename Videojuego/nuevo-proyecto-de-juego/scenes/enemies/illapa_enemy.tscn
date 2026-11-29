@@ -318,7 +318,7 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_ok32o")
 drop_scene = ExtResource("2_c565m")
-drop_chance = 0.1
+drop_chance = 1.0
 drop_random_common = false
 specific_drop = 5
 

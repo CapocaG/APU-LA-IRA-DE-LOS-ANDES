@@ -15,6 +15,7 @@ var portal_unlocked: bool = false
 var entering_portal: bool = false
 
 func _ready() -> void:
+	SaveManager.set_checkpoint(SaveManager.LEVEL_ONE)
 	exit_portal.visible = false
 	exit_portal.set_deferred("monitoring", false)
 	if exit_portal.has_node("PillarCollisions/LeftPillarShape"):
@@ -24,6 +25,8 @@ func _ready() -> void:
 	exit_portal.body_entered.connect(_on_exit_portal_body_entered)
 	exit_portal.area_entered.connect(_on_exit_portal_area_entered)
 
+	if LanSession.active and not multiplayer.is_server():
+		return
 	var enemies := get_tree().get_nodes_in_group("enemies")
 	enemies_remaining = enemies.size()
 	print("Enemigos detectados en el nivel: ", enemies_remaining)
@@ -62,6 +65,8 @@ func _on_exit_portal_area_entered(area: Area2D) -> void:
 		_on_exit_portal_body_entered(area.owner)
 
 func _on_exit_portal_body_entered(body: Node2D) -> void:
+	if LanSession.active and not multiplayer.is_server():
+		return
 	if not portal_unlocked or entering_portal:
 		return
 	if body.is_in_group("player") or body.name == "Player":
@@ -84,6 +89,10 @@ func _on_exit_portal_body_entered(body: Node2D) -> void:
 			if body.has_signal("game_over"):
 				body.game_over.emit(true)
 		elif ResourceLoader.exists(next_level_path):
-			SceneTransition.change_level(next_level_path, next_level_title, transition_video)
+			SaveManager.set_checkpoint(SaveManager.LEVEL_TWO)
+			if LanSession.active:
+				LanSession.advance_to_level_two()
+			else:
+				SceneTransition.change_level(next_level_path, next_level_title, transition_video)
 		else:
 			push_error("Ruta de Nivel 2 inválida: " + next_level_path)

@@ -92,7 +92,7 @@ func _physics_process(delta: float) -> void:
 		_play(&"idle_front")
 
 func _living_target() -> bool:
-	return is_instance_valid(player) and (not player.has_method("is_dead") or not bool(player.call("is_dead")))
+	return is_instance_valid(player) and (not player.has_method("is_dead") or not (player.call("is_dead") == true))
 
 func _move_toward(target: Vector2) -> void:
 	nav_agent.target_position = target
@@ -180,12 +180,17 @@ func _start_bolt() -> void:
 func _apply_melee_damage(target: Node) -> void:
 	if hit_registered or not is_instance_valid(target) or not target.has_method("take_damage"):
 		return
-	if target.has_method("is_dead") and bool(target.call("is_dead")):
+	if target.has_method("is_dead") and (target.call("is_dead") == true):
 		return
 	hit_registered = true
 	target.take_damage(melee_damage)
 
 func take_damage(amount: int) -> void:
+	if LanSession.active and not multiplayer.is_server():
+		var coordinator := get_tree().get_first_node_in_group("lan_coordinator")
+		if coordinator != null:
+			coordinator.request_enemy_hit.rpc_id(1, str(coordinator.get_parent().get_path_to(self)), amount)
+		return
 	if state == State.DEAD or amount <= 0:
 		return
 	current_health = maxi(0, current_health - amount)
@@ -235,7 +240,7 @@ func _wait_animation(animation_name: StringName) -> void:
 	await get_tree().create_timer(animation_player.get_animation(animation_name).length).timeout
 
 func _on_detection_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and body.is_in_group("player") and (not body.has_method("is_dead") or not bool(body.call("is_dead"))):
+	if body is CharacterBody2D and body.is_in_group("player") and (not body.has_method("is_dead") or not (body.call("is_dead") == true)):
 		player = body
 
 func _on_detection_body_exited(body: Node2D) -> void:
@@ -250,7 +255,9 @@ func _spawn_drop() -> void:
 	if drop_scene == null or randf() > drop_chance:
 		return
 	var item := drop_scene.instantiate()
-	item.global_position = global_position
+	item.global_position = global_position + Vector2(0, 34)
+	item.pickup_id = "boss_illapa_fragment"
+	item.pickup_delay = 0.9
 	item.randomize_common_on_spawn = drop_random_common
 	if not drop_random_common:
 		item.power_type = specific_drop

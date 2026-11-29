@@ -208,7 +208,7 @@ motion_mode = 1
 script = ExtResource("1_l616a")
 fire_scene = ExtResource("2_1wavo")
 drop_scene = ExtResource("3_utkjw")
-drop_chance = 0.1
+drop_chance = 1.0
 drop_random_common = false
 specific_drop = 4
 

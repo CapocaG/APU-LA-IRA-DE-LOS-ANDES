@@ -48,6 +48,8 @@ func _ready() -> void:
 	animation_tree.set_active(true)
 	calculate_stats()
 	_emit_stats()
+	if LanSession.active:
+		_setup_lan_replication()
 
 func _play_sfx(sfx_node: AudioStreamPlayer2D, min_pitch: float = 0.92, max_pitch: float = 1.08) -> void:
 	if is_instance_valid(sfx_node) and sfx_node.stream != null:
@@ -192,6 +194,10 @@ func _emit_stats() -> void:
 	update_hp_bar.emit((hitpoints * 100) / maxi(hitpoints_max, 1))
 
 func take_damage(damage_taken: int) -> void:
+	if LanSession.active and not is_multiplayer_authority():
+		if multiplayer.is_server():
+			_receive_lan_damage.rpc_id(get_multiplayer_authority(), damage_taken)
+		return
 	if state == State.DEAD or damage_taken <= 0:
 		return
 	var final_damage: int = maxi(1, int(round(damage_taken * damage_multiplier_taken)))
@@ -221,7 +227,10 @@ func death() -> void:
 	$AnimationPlayer.play(&"death")
 	await $AnimationPlayer.animation_finished
 	if is_inside_tree():
-		game_over.emit(false)
+		if LanSession.active:
+			LanSession.report_defeat()
+		else:
+			game_over.emit(false)
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if not is_dead() and area.owner != null and area.owner.has_method("take_damage"):
@@ -246,8 +255,12 @@ func save_stats_to_global() -> void:
 func use_inventory_item(item_name: String) -> void:
 	if state == State.DEAD or dialogue_active:
 		return
+	if item_name not in ["COCA", "CHICHA_DE_JORA", "QUIPU", "ILLA"]:
+		return
 	if not PlayerData.consume_item(item_name):
 		return
+	if LanSession.active and not multiplayer.is_server():
+		LanSession.request_item_use.rpc_id(1, item_name)
 
 	_play_sfx(pickup_sfx, 1.05, 1.15)
 	match item_name:
@@ -281,3 +294,29 @@ func use_inventory_item(item_name: String) -> void:
 			if is_inside_tree():
 				energy_regeneration_per_second = maxf(6.0, energy_regeneration_per_second - bonus_regen)
 				modulate = Color.WHITE
+
+func _setup_lan_replication() -> void:
+	var sync := MultiplayerSynchronizer.new()
+	sync.name = "LanSynchronizer"
+	sync.root_path = NodePath("..")
+	var config := SceneReplicationConfig.new()
+	for property_path in [".:position", "Sprite2D:frame", "Sprite2D:flip_h", ".:hitpoints", ".:energy"]:
+		var path := NodePath(property_path)
+		config.add_property(path)
+		config.property_set_spawn(path, true)
+		config.property_set_replication_mode(path, SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
+	sync.replication_config = config
+	sync.replication_interval = 0.05
+	sync.set_multiplayer_authority(get_multiplayer_authority())
+	add_child(sync)
+	if not is_multiplayer_authority():
+		set_physics_process(false)
+		set_process_unhandled_input(false)
+		animation_tree.active = false
+		$Camera2D.enabled = false
+		$HitBox.set_deferred("monitoring", false)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _receive_lan_damage(amount: int) -> void:
+	if LanSession.active and multiplayer.get_remote_sender_id() == 1 and is_multiplayer_authority():
+		take_damage(amount)
