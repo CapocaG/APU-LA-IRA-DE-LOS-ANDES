@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dxxa0c56dcd4o" path="res://Assets/items/quipu_reference.png" id="5_i4orc"]
 [ext_resource type="Texture2D" uid="uid://b1rc6jnsyxklh" path="res://Assets/items/escama_reference.png" id="6_ktlss"]
 [ext_resource type="Texture2D" uid="uid://c0nl7artlnchf" path="res://Assets/items/semilla_reference.png" id="7_w0ijd"]
+[ext_resource type="Texture2D" uid="uid://i15j748nuiap" path="res://Assets/items/fragmento_reference.png" id="8_fragmento"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0s6k"]
 radius = 16.0
@@ -21,7 +22,7 @@ tex_chicha = ExtResource("3_y5jp0")
 tex_illa = ExtResource("4_ouns0")
 tex_quipu = ExtResource("5_i4orc")
 tex_escama_amaru = ExtResource("6_ktlss")
-tex_fragmento_illapa = ExtResource("4_ouns0")
+tex_fragmento_illapa = ExtResource("8_fragmento")
 tex_semilla_pachamama = ExtResource("7_w0ijd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1965557958]

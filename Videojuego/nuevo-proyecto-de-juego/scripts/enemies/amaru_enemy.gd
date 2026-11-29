@@ -120,7 +120,7 @@ func _start_melee_attack(dir: Vector2) -> void:
 	await get_tree().create_timer(0.25).timeout
 	if not dead and not is_hurt and is_instance_valid(target_player):
 		if global_position.distance_to(target_player.global_position) <= melee_distance + 15.0:
-			if target_player.has_method("take_damage") and (not target_player.has_method("is_dead") or not bool(target_player.call("is_dead"))):
+			if target_player.has_method("take_damage") and (not target_player.has_method("is_dead") or not (target_player.call("is_dead") == true)):
 				target_player.take_damage(melee_damage)
 
 	attack_timer.start()
@@ -141,6 +141,11 @@ func _spawn_fire() -> void:
 	get_parent().add_child(fire)
 
 func take_damage(amount: int) -> void:
+	if LanSession.active and not multiplayer.is_server():
+		var coordinator := get_tree().get_first_node_in_group("lan_coordinator")
+		if coordinator != null:
+			coordinator.request_enemy_hit.rpc_id(1, str(coordinator.get_parent().get_path_to(self)), amount)
+		return
 	if dead:
 		return
 	hp = max(0, hp - amount)
@@ -184,7 +189,9 @@ func _spawn_drop() -> void:
 	if drop_scene == null or randf() > drop_chance:
 		return
 	var item := drop_scene.instantiate()
-	item.global_position = global_position
+	item.global_position = global_position + Vector2(0, 34)
+	item.pickup_id = "boss_amaru_scale"
+	item.pickup_delay = 0.9
 	item.randomize_common_on_spawn = drop_random_common
 	if not drop_random_common:
 		item.power_type = specific_drop
