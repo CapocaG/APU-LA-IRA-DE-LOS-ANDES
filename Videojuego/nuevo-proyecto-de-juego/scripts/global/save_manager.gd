@@ -122,6 +122,7 @@ func _apply_state(data: Dictionary) -> void:
 	var saved_inventory: Dictionary = data.get("inventory", {})
 	for item_id in PlayerData.ITEM_ORDER:
 		PlayerData.inventory[item_id] = maxi(0, int(saved_inventory.get(item_id, 0)))
+	PlayerData.ensure_quick_slot()
 	var saved_pickups: Dictionary = data.get("collected_pickups", {})
 	PlayerData.collected_pickups = saved_pickups.duplicate()
 	PlayerData.altar_restored = (data.get("altar_restored", false) == true)

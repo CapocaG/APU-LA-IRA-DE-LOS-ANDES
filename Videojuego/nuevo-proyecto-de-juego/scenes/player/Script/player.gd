@@ -255,7 +255,7 @@ func save_stats_to_global() -> void:
 func use_inventory_item(item_name: String) -> void:
 	if state == State.DEAD or dialogue_active:
 		return
-	if item_name not in ["COCA", "CHICHA_DE_JORA", "QUIPU", "ILLA"]:
+	if item_name not in PlayerData.CONSUMABLES:
 		return
 	if not PlayerData.consume_item(item_name):
 		return

@@ -25,6 +25,7 @@ var is_low_health: bool = false
 var pulse_time: float = 0.0
 
 func _ready() -> void:
+	add_to_group("lan_hud")
 	if is_instance_valid(vignette):
 		vignette.modulate.a = 0.0
 	bind_player(get_tree().get_first_node_in_group("player") as CharacterBody2D)
@@ -80,6 +81,8 @@ func _update_inventory(inv: Dictionary) -> void:
 		if is_instance_valid(icon):
 			icon.modulate.a = 1.0 if amount > 0 else 0.35
 
+	_update_selected_slot(PlayerData.selected_slot)
+
 func _refresh_slot(count_label: Label, icon: TextureRect, amount: int) -> void:
 	if is_instance_valid(count_label):
 		count_label.text = str(amount)
@@ -90,5 +93,5 @@ func _update_selected_slot(selected_index: int) -> void:
 	for i in range(PlayerData.ITEM_ORDER.size()):
 		var slot_node := get_node_or_null("InventoryBar/Slot%d" % (i + 1)) as Control
 		if is_instance_valid(slot_node):
-			# Resalta en dorado brillante la ranura activa y deja normal las demás
-			slot_node.modulate = Color(1.3, 1.18, 0.85, 1.0) if i == selected_index else Color.WHITE
+			# Resalta el consumible asignado a R cuando hay unidades.
+			slot_node.modulate = Color(1.3, 1.18, 0.85, 1.0) if i == selected_index and not PlayerData.get_selected_item_name().is_empty() else Color.WHITE

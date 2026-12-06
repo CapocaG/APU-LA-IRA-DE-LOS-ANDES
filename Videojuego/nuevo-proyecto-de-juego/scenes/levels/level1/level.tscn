@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bc1krnpp2sv28"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/adventure_feedback.tscn" id="99_feedback"]
 [ext_resource type="Script" uid="uid://dwu0j0o8ykyc8" path="res://scenes/levels/level1/level1.gd" id="1_k8hqq"]
 [ext_resource type="Texture2D" uid="uid://bfyl7kekrghdv" path="res://Assets/tiles/lago.png" id="1_nbgty"]
 [ext_resource type="VideoStream" uid="uid://ccgwt7pc1hyqy" path="res://Assets/videos/transicion_nivel2.ogv" id="2_ko3g1"]
@@ -58,8 +59,12 @@
 [ext_resource type="PackedScene" uid="uid://bl5fvq8cwjac5" path="res://scenes/ui/dialogue_panel.tscn" id="53_cfbos"]
 [ext_resource type="AudioStream" uid="uid://cgbmk5p5f081a" path="res://Assets/audio/music/level.ogg" id="53_kin6j"]
 [ext_resource type="PackedScene" uid="uid://ddcm3ocyea7n7" path="res://scenes/npcs/curandera_apu.tscn" id="53_mom56"]
-[ext_resource type="PackedScene" uid="uid://dlvgaavtmqxlj" path="res://scenes/player/power_up.tscn" id="59_80n8e"]
-[ext_resource type="Script" uid="uid://xcq5qd6bexml" path="res://scripts/network/lan_coordinator.gd" id="60_iwlfy"]
+
+[ext_resource type="PackedScene" uid="uid://dlvgaavtmqxlj" path="res://scenes/player/power_up.tscn" id="99_coca"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="90_inventory"]
+
+[ext_resource type="Script" path="res://scripts/network/lan_coordinator.gd" id="90_lan"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i166f"]
 texture = ExtResource("1_nbgty")
@@ -1961,6 +1966,8 @@ position = Vector2(-362, -378)
 [node name="espirituEnemy" parent="Enemies" unique_id=1191600205 instance=ExtResource("47_eim2y")]
 position = Vector2(1163, -276)
 
+[node name="AdventureFeedback" parent="." instance=ExtResource("99_feedback")]
+
 [node name="HealthCanvas" type="CanvasLayer" parent="." unique_id=78089171]
 
 [node name="StatusHUD" parent="HealthCanvas" unique_id=618409305 instance=ExtResource("48_h0s6k")]
@@ -1972,15 +1979,27 @@ volume_db = -6.0
 autoplay = true
 bus = &"Music"
 
-[node name="CocaInicio" parent="." unique_id=2069332180 instance=ExtResource("59_80n8e")]
+[node name="CocaInicio" parent="." instance=ExtResource("99_coca")]
 position = Vector2(200, 130)
+power_type = 0
+icon_size_px = 48.0
+pickup_id = "level1_coca_inicio"
 
-[node name="CocaCamino" parent="." unique_id=1683362790 instance=ExtResource("59_80n8e")]
+[node name="CocaCamino" parent="." instance=ExtResource("99_coca")]
 position = Vector2(-230, -180)
+power_type = 0
+icon_size_px = 48.0
+pickup_id = "level1_coca_camino"
 
-[node name="LanCoordinator" type="Node2D" parent="." unique_id=1147011427]
-script = ExtResource("60_iwlfy")
+[node name="InventoryCanvas" type="CanvasLayer" parent="."]
+layer = 4
 
-[node name="Players" type="Node2D" parent="LanCoordinator" unique_id=876296671]
+[node name="InventoryPanel" parent="InventoryCanvas" instance=ExtResource("90_inventory")]
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="LanCoordinator" unique_id=1447480140]
+[node name="LanCoordinator" type="Node2D" parent="."]
+script = ExtResource("90_lan")
+level_number = 1
+
+[node name="Players" type="Node2D" parent="LanCoordinator"]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="LanCoordinator"]

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/adventure_feedback.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="FeedbackStyle"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 9.0
+bg_color = Color(0.045, 0.08, 0.085, 0.94)
+border_width_left = 2
+border_color = Color(0.79, 0.59, 0.34, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[node name="AdventureFeedback" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_script")
+
+[node name="Feedback" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Objective" type="PanelContainer" parent="Feedback"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FeedbackStyle")
+
+[node name="Text" type="Label" parent="Feedback/Objective"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.74, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Notices" type="VBoxContainer" parent="Feedback"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5

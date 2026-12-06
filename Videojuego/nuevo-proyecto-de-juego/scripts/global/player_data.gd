@@ -1,6 +1,7 @@
 extends Node
 
 signal inventory_changed(inventory: Dictionary)
+signal item_added(item_id: String, amount: int)
 signal selected_slot_changed(slot_index: int)
 
 const ITEM_ORDER: Array[String] = [
@@ -12,6 +13,18 @@ const ITEM_ORDER: Array[String] = [
 	"SEMILLA_DE_PACHAMAMA",
 	"ESCAMA_DE_AMARU"
 ]
+
+const ITEM_NAMES: Dictionary[String, String] = {
+	"COCA": "Coca",
+	"CHICHA_DE_JORA": "Chicha de jora",
+	"FRAGMENTO_DE_ILLAPA": "Fragmento de Illapa",
+	"QUIPU": "Quipu",
+	"ILLA": "Illa",
+	"SEMILLA_DE_PACHAMAMA": "Semilla de Pachamama",
+	"ESCAMA_DE_AMARU": "Escama de Amaru",
+}
+
+const CONSUMABLES: Array[String] = ["COCA", "CHICHA_DE_JORA", "QUIPU", "ILLA"]
 
 var level: int = 1
 var experience: int = 0
@@ -36,43 +49,42 @@ var inventory: Dictionary = {
 }
 
 func add_item(item_name: String, amount: int = 1) -> bool:
-	if not inventory.has(item_name):
+	if not inventory.has(item_name) or amount <= 0:
 		return false
-	var was_empty := _has_no_items()
 	inventory[item_name] += amount
-	if was_empty:
-		selected_slot = ITEM_ORDER.find(item_name)
-		selected_slot_changed.emit(selected_slot)
+	ensure_quick_slot()
 	inventory_changed.emit(inventory)
+	item_added.emit(item_name, amount)
 	return true
 
 func consume_item(item_name: String) -> bool:
 	if inventory.get(item_name, 0) <= 0:
 		return false
 	inventory[item_name] -= 1
+	ensure_quick_slot()
 	inventory_changed.emit(inventory)
-	if inventory[item_name] <= 0:
-		cycle_next_available_slot()
 	return true
+
+func ensure_quick_slot() -> void:
+	if get_selected_item_name().is_empty():
+		cycle_next_available_slot()
 
 func cycle_next_available_slot() -> void:
 	for offset in range(1, ITEM_ORDER.size() + 1):
-		var idx: int = (selected_slot + offset) % ITEM_ORDER.size()
-		if inventory.get(ITEM_ORDER[idx], 0) > 0:
-			selected_slot = idx
-			selected_slot_changed.emit(selected_slot)
+		var index := (selected_slot + offset) % ITEM_ORDER.size()
+		var item := ITEM_ORDER[index]
+		if item in CONSUMABLES and inventory.get(item, 0) > 0:
+			if selected_slot != index:
+				selected_slot = index
+				selected_slot_changed.emit(selected_slot)
 			return
 
 func get_selected_item_name() -> String:
 	if selected_slot >= 0 and selected_slot < ITEM_ORDER.size():
-		return ITEM_ORDER[selected_slot]
+		var item := ITEM_ORDER[selected_slot]
+		if item in CONSUMABLES and inventory.get(item, 0) > 0:
+			return item
 	return ""
-
-func _has_no_items() -> bool:
-	for count in inventory.values():
-		if count > 0:
-			return false
-	return true
 
 func can_restore_altar() -> bool:
 	return not altar_restored and int(inventory.get("FRAGMENTO_DE_ILLAPA", 0)) > 0 and int(inventory.get("ESCAMA_DE_AMARU", 0)) > 0

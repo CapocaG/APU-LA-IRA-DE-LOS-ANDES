@@ -38,8 +38,18 @@ func _start_intro() -> void:
 	add_child(intro)
 
 func _on_intro_finished(intro_node: Control) -> void:
+	if LanSession.active:
+		LanSession.report_intro_finished()
+		return
 	if is_instance_valid(intro_node):
 		intro_node.queue_free()
+	await get_tree().process_frame
+	_start_level()
+
+func _on_lan_intro_all_ready() -> void:
+	var intro := get_node_or_null("Intro")
+	if intro != null:
+		intro.queue_free()
 	await get_tree().process_frame
 	_start_level()
 
@@ -51,7 +61,6 @@ func continuar_juego(_origin: String) -> void:
 	if not SaveManager.load_game():
 		return
 	if SaveManager.checkpoint == SaveManager.LEVEL_TWO:
-		SaveManager.restore_checkpoint()
 		get_tree().change_scene_to_file("res://scenes/levels/level2/level_2.tscn")
 	else:
 		get_node("Menu").queue_free()
@@ -60,7 +69,10 @@ func continuar_juego(_origin: String) -> void:
 
 @warning_ignore("unused_parameter")
 func about_open(origin: String) -> void:
-	pass
+	var options_panel: Control = preload("res://scenes/ui/options_panel.tscn").instantiate()
+	add_child(options_panel)
+	options_panel.closed.connect(options_panel.queue_free)
+	options_panel.tree_exited.connect(_enfocar_boton_menu.bind("Opciones"))
 
 @warning_ignore("unused_parameter")
 func exit_game(origin: String) -> void:
@@ -69,12 +81,18 @@ func exit_game(origin: String) -> void:
 func open_lan_menu(_origin: String) -> void:
 	var network_menu: Control = preload("res://scenes/network/network_menu.tscn").instantiate()
 	add_child(network_menu)
-	get_node("Menu").hide()
 	network_menu.back_pressed.connect(func() -> void:
-		get_node("Menu").show()
 		network_menu.queue_free()
 	)
 	network_menu.session_ready.connect(_start_lan_game)
+	network_menu.tree_exited.connect(_enfocar_boton_menu.bind("LAN"))
+
+func _enfocar_boton_menu(nombre: String) -> void:
+	var menu := get_node_or_null("Menu")
+	if menu == null or menu.is_queued_for_deletion():
+		return
+	var boton := menu.get_node("VBoxContainer/" + nombre) as TextureButton
+	boton.grab_focus()
 
 func _start_lan_game() -> void:
 	if LanSession.hosting:
@@ -83,5 +101,6 @@ func _start_lan_game() -> void:
 		PlayerData.reset_run()
 	get_node("Menu").queue_free()
 	get_node("NetworkMenu").queue_free()
+	LanSession.intro_all_ready.connect(_on_lan_intro_all_ready)
 	await get_tree().process_frame
-	_start_level()
+	_start_intro()
