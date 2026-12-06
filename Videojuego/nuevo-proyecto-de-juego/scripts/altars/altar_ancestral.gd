@@ -1,9 +1,10 @@
 extends Node2D
 
 signal restored
+signal discovered
 
 @export var prompt_text: String = "Presiona E para interactuar"
-@export var confirmation_text: String = "¿Deseas entregar el fragmento de Illapa y la escama de serpiente?"
+@export var confirmation_text: String = "¿Deseas entregar el Fragmento de Illapa y la Escama de Amaru?"
 @export var completion_text: String = "El equilibrio ancestral ha sido restaurado."
 
 @onready var interaction_area: Area2D = $InteractionArea
@@ -65,7 +66,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and body.is_in_group("player"):
+		if LanSession.active and not body.is_multiplayer_authority():
+			return
 		nearby_player = body
+		discovered.emit()
 		if not PlayerData.altar_restored and not ui_open:
 			prompt_label.show()
 
@@ -85,10 +89,10 @@ func _on_yes_pressed() -> void:
 			LanSession.request_altar_restore.rpc_id(1)
 			_show_message(completion_text)
 		else:
-			_show_message("Necesitas el fragmento de Illapa y la escama de serpiente.")
+			_show_message("Necesitas el Fragmento de Illapa y la Escama de Amaru.")
 		return
 	if not PlayerData.restore_altar():
-		_show_message("Necesitas el fragmento de Illapa y la escama de serpiente.")
+		_show_message("Necesitas el Fragmento de Illapa y la Escama de Amaru.")
 		return
 	ceremony_running = true
 	animation_player.play(&"activar")

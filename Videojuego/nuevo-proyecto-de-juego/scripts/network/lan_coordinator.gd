@@ -93,7 +93,7 @@ func _process(delta: float) -> void:
 			continue
 		var sprite := enemy.get_node_or_null("Sprite2D") as Sprite2D
 		var bar := enemy.get_node_or_null("HealthBar") as Range
-		enemy_state[str(get_parent().get_path_to(enemy))] = [enemy.global_position, sprite.frame if sprite != null else 0, sprite.flip_h if sprite != null else false, bar.value if bar != null else 0, bar.visible if bar != null else false]
+		enemy_state[str(get_parent().get_path_to(enemy))] = [enemy.global_position, sprite.frame if sprite != null else 0, sprite.flip_h if sprite != null else false, bar.value if bar != null else 0.0, bar.visible if bar != null else false]
 	var pickup_state: Dictionary = {}
 	for pickup in get_tree().get_nodes_in_group("lan_pickup"):
 		if get_parent().is_ancestor_of(pickup):
@@ -112,11 +112,13 @@ func _process(delta: float) -> void:
 func _sync_world(enemy_state: Dictionary, pickup_state: Dictionary, projectile_state: Dictionary, inventory: Dictionary, collected: Dictionary, altar_restored: bool) -> void:
 	if multiplayer.is_server():
 		return
-	if PlayerData.inventory != inventory:
+	var objective_changed := PlayerData.altar_restored != altar_restored
+	PlayerData.altar_restored = altar_restored
+	if PlayerData.inventory != inventory or objective_changed:
 		PlayerData.inventory = inventory.duplicate(true)
+		PlayerData.ensure_quick_slot()
 		PlayerData.inventory_changed.emit(PlayerData.inventory)
 	PlayerData.collected_pickups = collected.duplicate(true)
-	PlayerData.altar_restored = altar_restored
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not get_parent().is_ancestor_of(enemy):
 			continue

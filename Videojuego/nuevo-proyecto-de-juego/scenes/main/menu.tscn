@@ -9,12 +9,20 @@
 [ext_resource type="FontFile" uid="uid://31jst86mgp48" path="res://Assets/fonts/PirataOne-Regular.ttf" id="4_w6y0u"]
 [ext_resource type="AudioStream" uid="uid://b7xkxukvss770" path="res://Assets/audio/click.mp3" id="8_qmr2i"]
 
+[sub_resource type="Gradient" id="Gradient_menu"]
+offsets = PackedFloat32Array(0, 0.28, 0.65, 1)
+colors = PackedColorArray(0.025, 0.055, 0.065, 0.92, 0.025, 0.055, 0.065, 0.73, 0.025, 0.055, 0.065, 0.05, 0.025, 0.055, 0.065, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_menu"]
+gradient = SubResource("Gradient_menu")
+width = 512
+height = 2
+
 [node name="Menu" type="Control" unique_id=4800779]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f4111")
@@ -22,22 +30,38 @@ script = ExtResource("1_f4111")
 [node name="backgroundMenu" parent="." unique_id=1976722648 instance=ExtResource("2_ykjm8")]
 position = Vector2(688, 352)
 
+[node name="Sombra" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_menu")
+expand_mode = 1
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=555085239]
-layout_mode = 0
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = 53.0
-offset_top = 72.0
+offset_top = -304.0
 offset_right = 413.0
-offset_bottom = 264.0
+offset_bottom = -112.0
+mouse_filter = 2
 texture = ExtResource("2_a3sb7")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1346695184]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 80.0
-offset_right = 400.0
-offset_bottom = 800.0
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 73.0
+offset_top = -100.0
+offset_right = 393.0
+offset_bottom = 305.0
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -48,14 +72,16 @@ size_flags_horizontal = 4
 texture_normal = ExtResource("1_c2n5p")
 texture_pressed = ExtResource("2_w6y0u")
 texture_hover = ExtResource("3_cx0sj")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="VBoxContainer/NuevoJuego" unique_id=1392304268]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+mouse_filter = 2
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -74,14 +100,16 @@ size_flags_horizontal = 4
 texture_normal = ExtResource("1_c2n5p")
 texture_pressed = ExtResource("2_w6y0u")
 texture_hover = ExtResource("3_cx0sj")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="VBoxContainer/Continuar" unique_id=1279452618]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+mouse_filter = 2
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -93,21 +121,23 @@ text = "Continuar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LAN" type="TextureButton" parent="VBoxContainer" unique_id=760258868]
+[node name="LAN" type="TextureButton" parent="VBoxContainer"]
 custom_minimum_size = Vector2(280, 70)
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("1_c2n5p")
 texture_pressed = ExtResource("2_w6y0u")
 texture_hover = ExtResource("3_cx0sj")
+ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="VBoxContainer/LAN" unique_id=835856780]
+[node name="Label" type="Label" parent="VBoxContainer/LAN"]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+mouse_filter = 2
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -126,14 +156,16 @@ size_flags_horizontal = 4
 texture_normal = ExtResource("1_c2n5p")
 texture_pressed = ExtResource("2_w6y0u")
 texture_hover = ExtResource("3_cx0sj")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="VBoxContainer/Opciones" unique_id=1927244189]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+mouse_filter = 2
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -156,14 +188,16 @@ size_flags_horizontal = 4
 texture_normal = ExtResource("1_c2n5p")
 texture_pressed = ExtResource("2_w6y0u")
 texture_hover = ExtResource("3_cx0sj")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="VBoxContainer/Salir" unique_id=766699718]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+mouse_filter = 2
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.69411767)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -177,9 +211,11 @@ vertical_alignment = 1
 
 [node name="AudioJugar" type="AudioStreamPlayer" parent="." unique_id=339629606]
 stream = ExtResource("8_qmr2i")
+bus = &"SFX"
 
 [connection signal="pressed" from="VBoxContainer/NuevoJuego" to="." method="_on_nuevo_juego_pressed"]
 [connection signal="pressed" from="VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]
-[connection signal="pressed" from="VBoxContainer/LAN" to="." method="_on_lan_pressed"]
 [connection signal="pressed" from="VBoxContainer/Opciones" to="." method="_on_opciones_pressed"]
 [connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]
+
+[connection signal="pressed" from="VBoxContainer/LAN" to="." method="_on_lan_pressed"]
