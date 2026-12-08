@@ -5,12 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://cid7vvu8mkbpd" path="res://Assets/ruinas/AntorchaAltar8Frames.png" id="3_antorcha"]
 [ext_resource type="Texture2D" uid="uid://bqruwufl1tw34" path="res://Assets/effects/luz_radial_suave.png" id="4_light"]
 [ext_resource type="FontFile" uid="uid://31jst86mgp48" path="res://Assets/fonts/PirataOne-Regular.ttf" id="5_font"]
+[ext_resource type="Texture2D" uid="uid://yuyfgcudp2pi" path="res://Assets/effects/free_pixel_effects/magic-arcane-64.png" id="5_wwn6b"]
+[ext_resource type="Texture2D" uid="uid://c4gul04kv26tm" path="res://Assets/effects/free_pixel_effects/magic-holy-48.png" id="6_1fcjm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_altar"]
 texture = ExtResource("2_altar")
 texture_region_size = Vector2i(64, 64)
 0:0/size_in_atlas = Vector2i(8, 6)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_antorcha"]
 texture = ExtResource("3_antorcha")
@@ -26,14 +29,65 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_6/duration = 1.0
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.562187, 21.036812, 9.015778, 21.583221, 12.840652, 43.43965, -12.840652, 44.53247)
 
 [sub_resource type="TileSet" id="TileSet_altar"]
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_altar")
 sources/1 = SubResource("TileSetAtlasSource_antorcha")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
 blend_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8yw8"]
+atlas = ExtResource("5_wwn6b")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2f865"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 110.0
+initial_velocity_max = 170.0
+gravity = Vector3(0, 95, 0)
+damping_min = 35.0
+damping_max = 65.0
+scale_min = 0.18
+scale_max = 0.34
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qvv3"]
+atlas = ExtResource("6_1fcjm")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tafj3"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 110.0
+initial_velocity_max = 170.0
+gravity = Vector3(0, 95, 0)
+damping_min = 35.0
+damping_max = 65.0
+scale_min = 0.18
+scale_max = 0.34
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3wdl"]
+atlas = ExtResource("6_1fcjm")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d6efx"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 110.0
+initial_velocity_max = 170.0
+gravity = Vector3(0, 95, 0)
+damping_min = 35.0
+damping_max = 65.0
+scale_min = 0.18
+scale_max = 0.34
 
 [sub_resource type="Animation" id="Animation_activar"]
 resource_name = "activar"
@@ -61,6 +115,20 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.35, 0.9]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_burst_ritual_fireworks"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_pulso"]
@@ -156,6 +224,45 @@ energy = 0.0
 texture = ExtResource("4_light")
 texture_scale = 0.48
 
+[node name="FuegosRituales" type="GPUParticles2D" parent="." unique_id=1902323305]
+z_index = 4
+texture_filter = 1
+position = Vector2(78, -185)
+emitting = false
+amount = 44
+texture = SubResource("AtlasTexture_p8yw8")
+lifetime = 0.95
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-256, -256, 512, 512)
+process_material = SubResource("ParticleProcessMaterial_2f865")
+
+[node name="FuegosDoradoIzquierda" type="GPUParticles2D" parent="." unique_id=1058501961]
+z_index = 4
+texture_filter = 1
+position = Vector2(-60, -150)
+emitting = false
+amount = 36
+texture = SubResource("AtlasTexture_8qvv3")
+lifetime = 0.95
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-256, -256, 512, 512)
+process_material = SubResource("ParticleProcessMaterial_tafj3")
+
+[node name="FuegosDoradoDerecha" type="GPUParticles2D" parent="." unique_id=709957811]
+z_index = 4
+texture_filter = 1
+position = Vector2(216, -150)
+emitting = false
+amount = 36
+texture = SubResource("AtlasTexture_t3wdl")
+lifetime = 0.95
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-256, -256, 512, 512)
+process_material = SubResource("ParticleProcessMaterial_d6efx")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1484626700]
 libraries/ = SubResource("AnimationLibrary_altar")
 
@@ -247,7 +354,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_button")
 text = "No"
 
 [node name="MessagePanel" type="Panel" parent="AltarUI" unique_id=845901011]
-visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -265,26 +371,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 layout_mode = 0
 anchor_right = 1.0
 offset_left = 24.0
-offset_top = 19.0
+offset_top = 28.0
 offset_right = -24.0
-offset_bottom = 99.0
+offset_bottom = 140.0
 theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
 theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 24
-text = "El equilibrio ancestral ha sido restaurado."
+text = "El altar ancestral ha despertado."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="CloseButton" type="Button" parent="AltarUI/MessagePanel" unique_id=1554956834]
-layout_mode = 0
-offset_left = 270.0
-offset_top = 112.0
-offset_right = 410.0
-offset_bottom = 150.0
-theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button")
-text = "Continuar"

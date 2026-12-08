@@ -13,6 +13,11 @@ extends CharacterBody2D
 	"LLeva los objetos al altar ancetral. Solo así podrás restaurar el equilibrio de estas tierras."
 ]
 
+@export var bridge_dialogue_lines: Array[String] = [
+	"Antes de buscar los objetos sagrados, cruza el puente que lleva a la plaza.",
+	"Lee la inscripción al inicio: revela qué tres piedras del puente son seguras. Si cruzas, encontrarás una reliquia."
+]
+
 @onready var animated_sprite: AnimatedSprite2D = $Visuals/AnimatedSprite2D
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
@@ -80,7 +85,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not dialogue_ui.dialogue_finished.is_connected(_on_dialogue_finished):
 		dialogue_ui.dialogue_finished.connect(_on_dialogue_finished)
-	dialogue_ui.start_dialogue(self, nearby_player, display_name, dialogue_lines, animated_sprite.sprite_frames)
+	var current_lines: Array[String] = dialogue_lines
+	if not PlayerData.collected_pickups.has("bridge_decisions_relic_collected"):
+		current_lines = bridge_dialogue_lines
+	dialogue_ui.start_dialogue(self, nearby_player, display_name, current_lines, animated_sprite.sprite_frames)
 	prompt.hide()
 	get_viewport().set_input_as_handled()
 

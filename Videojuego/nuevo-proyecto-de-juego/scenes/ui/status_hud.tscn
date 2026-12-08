@@ -386,7 +386,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 19
 text = "Energía"
 
-[node name="InventoryBar" type="HBoxContainer" parent="." unique_id=588241047]
+[node name="InventoryBar" type="HBoxContainer" parent="." unique_id=588241047 groups=["inventory_bar"]]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 635.0

@@ -5,7 +5,7 @@ signal discovered
 
 @export var prompt_text: String = "Presiona E para interactuar"
 @export var confirmation_text: String = "¿Deseas entregar el Fragmento de Illapa y la Escama de Amaru?"
-@export var completion_text: String = "El equilibrio ancestral ha sido restaurado."
+@export var completion_text: String = "El altar ancestral ha despertado."
 
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var prompt_label: Label = $AltarUI/PromptLabel
@@ -15,10 +15,12 @@ signal discovered
 @onready var no_button: Button = $AltarUI/ConfirmationPanel/NoButton
 @onready var message_panel: Panel = $AltarUI/MessagePanel
 @onready var message_label: Label = $AltarUI/MessagePanel/MessageLabel
-@onready var close_button: Button = $AltarUI/MessagePanel/CloseButton
 @onready var rune_glow: Sprite2D = $RuneGlow
 @onready var rune_light: PointLight2D = $RuneLight
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var ritual_particles: GPUParticles2D = $FuegosRituales
+@onready var fireworks_left: GPUParticles2D = $FuegosDoradoIzquierda
+@onready var fireworks_right: GPUParticles2D = $FuegosDoradoDerecha
 
 var nearby_player: CharacterBody2D
 var ui_open: bool = false
@@ -35,7 +37,6 @@ func _ready() -> void:
 	interaction_area.body_exited.connect(_on_body_exited)
 	yes_button.pressed.connect(_on_yes_pressed)
 	no_button.pressed.connect(_close_confirmation)
-	close_button.pressed.connect(_close_message)
 	animation_player.animation_finished.connect(_on_animation_finished)
 	if PlayerData.altar_restored:
 		rune_glow.modulate.a = 0.75
@@ -46,9 +47,13 @@ func _ready() -> void:
 		rune_light.energy = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_instance_valid(nearby_player) or ui_open or PlayerData.altar_restored:
-		return
 	if event is InputEventKey and event.echo:
+		return
+	if message_panel.visible and event.is_action_pressed(&"interact"):
+		_close_message()
+		get_viewport().set_input_as_handled()
+		return
+	if not is_instance_valid(nearby_player) or ui_open or PlayerData.altar_restored:
 		return
 	if not event.is_action_pressed(&"interact"):
 		return
@@ -96,6 +101,45 @@ func _on_yes_pressed() -> void:
 		return
 	ceremony_running = true
 	animation_player.play(&"activar")
+	
+func _burst_ritual_fireworks() -> void:
+	if not PlayerData.altar_restored:
+		return
+	_launch_firework(fireworks_left, Vector2(-60, -150), 0.0, Color(1.0, 0.78, 0.3))
+	_launch_firework(ritual_particles, Vector2(78, -185), 0.18, Color(0.35, 0.85, 1.0))
+	_launch_firework(fireworks_right, Vector2(216, -150), 0.36, Color(1.0, 0.78, 0.3))
+
+func _launch_firework(particles: GPUParticles2D, destination: Vector2, delay: float, trail_color: Color) -> void:
+	if delay > 0.0:
+		await get_tree().create_timer(delay).timeout
+	if not is_inside_tree():
+		return
+	var launch_position := Vector2(78, -72)
+	var trail := Line2D.new()
+	trail.width = 4.0
+	trail.default_color = trail_color
+	trail.points = PackedVector2Array([Vector2(0, 26), Vector2.ZERO])
+	trail.z_index = 6
+	trail.position = launch_position
+	add_child(trail)
+	var head := Sprite2D.new()
+	head.texture = particles.texture
+	head.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	head.scale = Vector2.ONE * 0.35
+	head.z_index = 7
+	head.position = launch_position
+	add_child(head)
+	var move_rocket := func(point: Vector2) -> void:
+		trail.position = point
+		head.position = point
+	var flight := create_tween()
+	flight.tween_method(move_rocket, launch_position, destination, 0.48).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	await flight.finished
+	trail.queue_free()
+	head.queue_free()
+	if is_inside_tree():
+		particles.position = destination
+		particles.restart()
 
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name != &"activar":
@@ -108,12 +152,11 @@ func _on_animation_finished(animation_name: StringName) -> void:
 func _show_message(value: String) -> void:
 	message_label.text = value
 	message_panel.show()
-	close_button.grab_focus()
 
 func _close_confirmation() -> void:
 	confirmation_panel.hide()
 	_release_player()
-
+	
 func _close_message() -> void:
 	message_panel.hide()
 	_release_player()

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal died(exp_reward: int)
+const DEATH_BURST_SCENE: PackedScene = preload("res://scenes/effects/enemy_death_burst.tscn")
 enum State { IDLE, CHASE, RETURN, MELEE, STORM, BOLT, HURT, DEAD }
 const BOLT_SCENE: PackedScene = preload("res://scenes/enemies/illapa_bolt.tscn")
 
@@ -226,6 +227,7 @@ func _die() -> void:
 	await _wait_animation(&"death")
 	if is_inside_tree():
 		_spawn_drop()
+		_spawn_death_burst()
 		died.emit(exp_reward)
 		queue_free()
 
@@ -250,6 +252,18 @@ func _on_detection_body_exited(body: Node2D) -> void:
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if state == State.MELEE and _living_target() and area.owner == player:
 		_apply_melee_damage(player)
+		
+func _spawn_death_burst() -> void:
+	var burst := DEATH_BURST_SCENE.instantiate() as Node2D
+	burst.set("primary_color", Color(0.45, 0.83, 1.0))
+	burst.set("secondary_color", Color(1.0, 0.78, 0.38))
+	burst.position = position + Vector2(0, -50)
+	get_parent().add_child(burst)
+	if LanSession.active and multiplayer.is_server():
+		var coordinator := get_tree().get_first_node_in_group("lan_coordinator")
+		if coordinator != null:
+			coordinator.show_enemy_death_burst.rpc(burst.global_position, Color(0.45, 0.83, 1.0), Color(1.0, 0.78, 0.38))
+
 
 func _spawn_drop() -> void:
 	if drop_scene == null or randf() > drop_chance:

@@ -2,6 +2,7 @@ extends Node2D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const PICKUP_SCENE: PackedScene = preload("res://scenes/player/power_up.tscn")
+const DEATH_BURST_SCENE: PackedScene = preload("res://scenes/effects/enemy_death_burst.tscn")
 
 @export_range(1, 2) var level_number: int = 1
 @onready var players: Node2D = $Players
@@ -195,3 +196,13 @@ func request_enemy_hit(enemy_path: String, damage: int) -> void:
 	if attacker.global_position.distance_to(enemy.global_position) > 170.0:
 		return
 	enemy.take_damage(damage)
+	
+@rpc("authority", "call_remote", "reliable")
+func show_enemy_death_burst(world_position: Vector2, primary: Color, secondary: Color) -> void:
+	if multiplayer.is_server() or level_number != 2:
+		return
+	var burst := DEATH_BURST_SCENE.instantiate() as Node2D
+	burst.set("primary_color", primary)
+	burst.set("secondary_color", secondary)
+	get_parent().add_child(burst)
+	burst.global_position = world_position

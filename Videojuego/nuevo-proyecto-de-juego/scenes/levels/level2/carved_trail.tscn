@@ -1,8 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bgcg7dwnypqxy"]
 
-[ext_resource type="Script" path="res://scripts/levels/carved_trail.gd" id="1_trail"]
-[ext_resource type="Texture2D" path="res://Assets/rocas/Rock2.png" id="2_rock"]
-[ext_resource type="Texture2D" path="res://Assets/rocas/Rock1.png" id="3_small"]
+[ext_resource type="Script" uid="uid://bwam86ngawo6n" path="res://scripts/levels/carved_trail.gd" id="1_trail"]
+[ext_resource type="Texture2D" uid="uid://c3q6ejhanqcpt" path="res://Assets/rocas/Rock2.png" id="2_rock"]
+[ext_resource type="Texture2D" uid="uid://caiph6ni5uur3" path="res://Assets/rocas/Rock1.png" id="3_small"]
+
+[sub_resource type="CanvasItemMaterial" id="UnshadedClue"]
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="LargeRock"]
 radius = 29.0
@@ -13,90 +16,87 @@ radius = 19.0
 [sub_resource type="CircleShape2D" id="Discovery"]
 radius = 55.0
 
-[sub_resource type="CanvasItemMaterial" id="UnshadedClue"]
-light_mode = 1
-
-[node name="SendaTallada" type="Node2D"]
+[node name="SendaTallada" type="Node2D" unique_id=1024012787]
 texture_filter = 1
 script = ExtResource("1_trail")
 
-[node name="EntranceMark" type="Line2D" parent="."]
+[node name="EntranceMark" type="Line2D" parent="." unique_id=506939028]
+material = SubResource("UnshadedClue")
 position = Vector2(-12, 0)
 points = PackedVector2Array(9, -7, 0, 0, 9, 7, 0, 0, 17, 0)
 width = 4.0
 default_color = Color(0.97, 0.77, 0.43, 0.96)
-material = SubResource("UnshadedClue")
 antialiased = true
 
-[node name="SecondMark" type="Line2D" parent="."]
+[node name="SecondMark" type="Line2D" parent="." unique_id=756284363]
+material = SubResource("UnshadedClue")
 position = Vector2(-82, 6)
 rotation = -0.25
 points = PackedVector2Array(9, -7, 0, 0, 9, 7, 0, 0, 17, 0)
 width = 4.0
 default_color = Color(0.97, 0.77, 0.43, 0.96)
-material = SubResource("UnshadedClue")
 antialiased = true
 
-[node name="TurnMark" type="Line2D" parent="."]
+[node name="TurnMark" type="Line2D" parent="." unique_id=208525287]
+material = SubResource("UnshadedClue")
 position = Vector2(-151, 53)
 rotation = -1.0
 points = PackedVector2Array(9, -7, 0, 0, 9, 7, 0, 0, 17, 0)
 width = 4.0
 default_color = Color(0.97, 0.77, 0.43, 0.96)
-material = SubResource("UnshadedClue")
 antialiased = true
 
-[node name="NorthRock" type="StaticBody2D" parent="."]
+[node name="NorthRock" type="StaticBody2D" parent="." unique_id=1230508513]
 position = Vector2(-84, -48)
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="NorthRock"]
+[node name="Sprite" type="Sprite2D" parent="NorthRock" unique_id=2052623373]
 scale = Vector2(1.55, 1.55)
-offset = Vector2(0, -6)
 texture = ExtResource("2_rock")
+offset = Vector2(0, -6)
 
-[node name="Collision" type="CollisionShape2D" parent="NorthRock"]
+[node name="Collision" type="CollisionShape2D" parent="NorthRock" unique_id=686645007]
 shape = SubResource("LargeRock")
 
-[node name="EastRock" type="StaticBody2D" parent="."]
+[node name="EastRock" type="StaticBody2D" parent="." unique_id=196041350]
 position = Vector2(-66, 92)
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="EastRock"]
+[node name="Sprite" type="Sprite2D" parent="EastRock" unique_id=1432203738]
 scale = Vector2(1.35, 1.35)
-offset = Vector2(0, -5)
 texture = ExtResource("2_rock")
+offset = Vector2(0, -5)
 flip_h = true
 
-[node name="Collision" type="CollisionShape2D" parent="EastRock"]
+[node name="Collision" type="CollisionShape2D" parent="EastRock" unique_id=247741894]
 shape = SubResource("LargeRock")
 
-[node name="WestRock" type="StaticBody2D" parent="."]
+[node name="WestRock" type="StaticBody2D" parent="." unique_id=59960980]
 position = Vector2(-191, 21)
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="WestRock"]
+[node name="Sprite" type="Sprite2D" parent="WestRock" unique_id=86622851]
 scale = Vector2(1.55, 1.55)
-offset = Vector2(0, -8)
 texture = ExtResource("3_small")
+offset = Vector2(0, -8)
 
-[node name="Collision" type="CollisionShape2D" parent="WestRock"]
+[node name="Collision" type="CollisionShape2D" parent="WestRock" unique_id=424695053]
 shape = SubResource("SmallRock")
 
-[node name="RewardPosition" type="Marker2D" parent="."]
+[node name="RewardPosition" type="Marker2D" parent="." unique_id=1997068087]
 position = Vector2(-219, 106)
 
-[node name="RewardRing" type="Line2D" parent="."]
+[node name="RewardRing" type="Line2D" parent="." unique_id=1850310663]
 visible = false
 material = SubResource("UnshadedClue")
 position = Vector2(-219, 106)
 points = PackedVector2Array(-24, 0, -17, -10, 0, -14, 17, -10, 24, 0, 17, 10, 0, 14, -17, 10)
+closed = true
 width = 2.5
 default_color = Color(0.98, 0.78, 0.43, 0.8)
-closed = true
 antialiased = true
 
-[node name="DiscoveryLabel" type="Label" parent="."]
+[node name="DiscoveryLabel" type="Label" parent="." unique_id=1345905690]
 visible = false
 z_index = 8
 material = SubResource("UnshadedClue")
@@ -104,20 +104,19 @@ offset_left = -344.0
 offset_top = 142.0
 offset_right = -94.0
 offset_bottom = 194.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.67, 1)
 theme_override_colors/font_outline_color = Color(0.035, 0.05, 0.06, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 19
 horizontal_alignment = 1
 
-[node name="RewardArea" type="Area2D" parent="."]
+[node name="RewardArea" type="Area2D" parent="." unique_id=24669506]
 position = Vector2(-197, 101)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Collision" type="CollisionShape2D" parent="RewardArea"]
+[node name="Collision" type="CollisionShape2D" parent="RewardArea" unique_id=1199531203]
 shape = SubResource("Discovery")
 
 [connection signal="body_entered" from="RewardArea" to="." method="_on_reward_area_body_entered"]

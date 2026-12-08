@@ -1,0 +1,507 @@
+[gd_scene format=3 uid="uid://c2i38vavnceq4"]
+
+[ext_resource type="Script" uid="uid://dh5ky231ehrus" path="res://scripts/exploration/bridge_mystery.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d2w0v8cle4atj" path="res://Assets/objetos/bridge_inscription_stele.png" id="2_stele"]
+[ext_resource type="Texture2D" uid="uid://dxkjnqerpl48" path="res://Assets/items/illa_reference.png" id="3_relic"]
+[ext_resource type="FontFile" uid="uid://31jst86mgp48" path="res://Assets/fonts/PirataOne-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://cpp7dy47yo2ay" path="res://Assets/objetos/bridge_carved_marks_bright.png" id="5_slabs"]
+[ext_resource type="Texture2D" uid="uid://bqruwufl1tw34" path="res://Assets/effects/luz_radial_suave.png" id="6_soft_light"]
+[ext_resource type="Texture2D" uid="uid://dvchiaugruhy6" path="res://Assets/ruinas/PuenteElevado.png" id="7_bridge_floor"]
+
+[sub_resource type="RectangleShape2D" id="ActiveShape"]
+size = Vector2(1400, 700)
+
+[sub_resource type="RectangleShape2D" id="EntranceShape"]
+size = Vector2(210, 190)
+
+[sub_resource type="CanvasItemMaterial" id="SteleGlowBlend"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="SteleBaseShape"]
+size = Vector2(54, 18)
+
+[sub_resource type="Animation" id="StelePulse"]
+resource_name = "pulse"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Entrance/RuneGlow:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.08, 0.18, 0.08]
+}
+
+[sub_resource type="AnimationLibrary" id="SteleAnimations"]
+_data = {
+&"pulse": SubResource("StelePulse")
+}
+
+[sub_resource type="AtlasTexture" id="SlabCondor"]
+atlas = ExtResource("5_slabs")
+region = Rect2(0, 0, 780, 724)
+
+[sub_resource type="CircleShape2D" id="MarkShape"]
+radius = 8.0
+
+[sub_resource type="AtlasTexture" id="SlabSerpent"]
+atlas = ExtResource("5_slabs")
+region = Rect2(800, 0, 600, 724)
+
+[sub_resource type="AtlasTexture" id="SlabSun"]
+atlas = ExtResource("5_slabs")
+region = Rect2(1490, 0, 682, 724)
+
+[sub_resource type="CircleShape2D" id="RelicShape"]
+radius = 44.0
+
+[sub_resource type="StyleBoxFlat" id="InscriptionFrame"]
+bg_color = Color(0.0901, 0.14602998, 0.17, 0.78431374)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58, 0.52, 0.32, 0.9)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0, 0, 0.44)
+shadow_size = 7
+
+[node name="BridgeMystery" type="Node2D" unique_id=340048468]
+script = ExtResource("1_script")
+
+[node name="ActiveArea" type="Area2D" parent="." unique_id=162912635]
+position = Vector2(-850, 1070)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActiveArea" unique_id=988755694]
+visible = false
+shape = SubResource("ActiveShape")
+
+[node name="Entrance" type="Area2D" parent="." unique_id=531935180]
+position = Vector2(-1250, 560)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance" unique_id=1365008460]
+shape = SubResource("EntranceShape")
+
+[node name="Icon" type="Sprite2D" parent="Entrance" unique_id=211018851]
+texture_filter = 1
+scale = Vector2(0.118, 0.118)
+texture = ExtResource("2_stele")
+
+[node name="RuneGlow" type="Sprite2D" parent="Entrance" unique_id=458604018]
+modulate = Color(0.95, 0.73, 0.35, 0.08)
+material = SubResource("SteleGlowBlend")
+position = Vector2(0, -8)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_soft_light")
+
+[node name="SolidBase" type="StaticBody2D" parent="Entrance" unique_id=1431569873]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance/SolidBase" unique_id=1860431550]
+position = Vector2(0, 40)
+shape = SubResource("SteleBaseShape")
+
+[node name="Prompt" type="Label" parent="Entrance" unique_id=989995289]
+visible = false
+offset_left = -145.0
+offset_top = -94.0
+offset_right = 145.0
+offset_bottom = -56.0
+theme_override_colors/font_color = Color(0.98, 0.84, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "E · Leer inscripción"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=235639574]
+libraries/ = SubResource("SteleAnimations")
+autoplay = &"pulse"
+
+[node name="Stage1" type="Node2D" parent="." unique_id=1748015933]
+position = Vector2(-1300, 930)
+
+[node name="LeftMark" type="Area2D" parent="Stage1" unique_id=1008010851]
+position = Vector2(22, -57)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage1/LeftMark" unique_id=1890654396]
+texture_filter = 1
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(-15, -24, -21, -18, -23, -9, -18, -8, -8, 20, 13, 22, 22, 15, 22, 3, 13, -10, 6, -11, 0, -22)
+uv = PackedVector2Array(243, 337, 237, 343, 235, 352, 240, 353, 250, 381, 271, 383, 280, 376, 280, 364, 271, 351, 264, 350, 258, 339)
+
+[node name="GlowOutline" type="Line2D" parent="Stage1/LeftMark" unique_id=1880874559]
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-15, -24, -21, -18, -23, -9, -18, -8, -8, 20, 13, 22, 22, 15, 22, 3, 13, -10, 6, -11, 0, -22, -15, -24)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage1/LeftMark" unique_id=113107916]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+scale = Vector2(0.0498, 0.0498)
+texture = SubResource("SlabCondor")
+
+[node name="Glow" type="PointLight2D" parent="Stage1/LeftMark" unique_id=230630619]
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage1/LeftMark" unique_id=63514169]
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage1/LeftMark" unique_id=2016013254]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Cóndor"
+horizontal_alignment = 1
+
+[node name="RightMark" type="Area2D" parent="Stage1" unique_id=1682921008]
+position = Vector2(-32, -34)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage1/RightMark" unique_id=441346820]
+texture_filter = 1
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(33, -5, 21, -29, 4, -37, -19, -32, -36, -18, -31, -7, -9, 2, 6, 0, 11, 4, 19, 4)
+uv = PackedVector2Array(237, 379, 225, 355, 208, 347, 185, 352, 168, 366, 173, 377, 195, 386, 210, 384, 215, 388, 223, 388)
+
+[node name="GlowOutline" type="Line2D" parent="Stage1/RightMark" unique_id=726614114]
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(33, -5, 21, -29, 4, -37, -19, -32, -36, -18, -31, -7, -9, 2, 6, 0, 11, 4, 19, 4, 33, -5)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage1/RightMark" unique_id=1714089765]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+scale = Vector2(0.077, 0.077)
+texture = SubResource("SlabSerpent")
+
+[node name="Glow" type="PointLight2D" parent="Stage1/RightMark" unique_id=1075112109]
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage1/RightMark" unique_id=366596807]
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage1/RightMark" unique_id=1294620732]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Serpiente"
+horizontal_alignment = 1
+
+[node name="Stage2" type="Node2D" parent="." unique_id=2065557762]
+position = Vector2(-1020, 1120)
+
+[node name="LeftMark" type="Area2D" parent="Stage2" unique_id=762372040]
+position = Vector2(-206, -91)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage2/LeftMark" unique_id=461084911]
+texture_filter = 1
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(-3, -36, -10, -34, -16, -23, -30, -19, -42, -1, -5, 34, 16, 26, 42, 7, 39, -2, 23, -19)
+uv = PackedVector2Array(307, 481, 300, 483, 294, 494, 280, 498, 268, 516, 305, 551, 326, 543, 352, 524, 349, 515, 333, 498)
+
+[node name="GlowOutline" type="Line2D" parent="Stage2/LeftMark" unique_id=1262245305]
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-3, -36, -10, -34, -16, -23, -30, -19, -42, -1, -5, 34, 16, 26, 42, 7, 39, -2, 23, -19, -3, -36)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage2/LeftMark" unique_id=1730285200]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+scale = Vector2(0.077, 0.077)
+texture = SubResource("SlabCondor")
+
+[node name="Glow" type="PointLight2D" parent="Stage2/LeftMark" unique_id=999823079]
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage2/LeftMark" unique_id=1623027952]
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage2/LeftMark" unique_id=1245858220]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Cóndor"
+horizontal_alignment = 1
+
+[node name="RightMark" type="Area2D" parent="Stage2" unique_id=520944447]
+position = Vector2(-18, 46)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage2/RightMark" unique_id=200102103]
+texture_filter = 1
+position = Vector2(0, -6)
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(-7, -21, -11, -9, -8, 5, 19, 23, 39, 21, 50, 16, 54, 10, 58, 4, 59, -4, 50, -16, 36, -27, 16, -28, 5, -30)
+uv = PackedVector2Array(482, 629, 496, 641, 503, 654, 514, 661, 533, 665, 545, 664, 549, 659, 556, 658, 557, 650, 548, 638, 534, 627, 490, 624, 489, 628)
+
+[node name="GlowOutline" type="Line2D" parent="Stage2/RightMark" unique_id=109605377]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(8, 2)
+points = PackedVector2Array(-16, -25, -17, -5, 4, 14, 17, 16, 31, 14, 39, 11, 47, 7, 51, -1, 52, -7, 50, -16, 36, -27, 23, -36, -9, -32, 2, -36, -16, -25)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage2/RightMark" unique_id=311342080]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+position = Vector2(25, -10)
+scale = Vector2(0.077, 0.077)
+texture = SubResource("SlabSun")
+
+[node name="Glow" type="PointLight2D" parent="Stage2/RightMark" unique_id=472198630]
+position = Vector2(27, -10)
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage2/RightMark" unique_id=884093861]
+position = Vector2(24, -8)
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage2/RightMark" unique_id=719119561]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Sol"
+horizontal_alignment = 1
+
+[node name="Stage3" type="Node2D" parent="." unique_id=302246788]
+position = Vector2(-560, 1220)
+
+[node name="LeftMark" type="Area2D" parent="Stage3" unique_id=1710233120]
+position = Vector2(-184, -1)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage3/LeftMark" unique_id=1643861658]
+texture_filter = 1
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(-8, -29, -26, -14, -30, -5, -17, 17, -9, 21, -4, 24, 2, 28, 15, 26, 23, 19, 27, 9, 25, -5, 18, -9, 8, -24)
+uv = PackedVector2Array(784, 678, 766, 693, 762, 702, 775, 724, 783, 728, 792, 728, 794, 735, 807, 733, 815, 726, 819, 716, 817, 702, 810, 698, 800, 683)
+
+[node name="GlowOutline" type="Line2D" parent="Stage3/LeftMark" unique_id=257211132]
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-8, -29, -26, -14, -30, -5, -17, 17, -9, 21, -3, 24, 2, 28, 15, 26, 23, 19, 27, 9, 25, -5, 18, -9, 8, -24, -8, -29)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage3/LeftMark" unique_id=1171869307]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+scale = Vector2(0.0691, 0.0691)
+texture = SubResource("SlabSerpent")
+
+[node name="Glow" type="PointLight2D" parent="Stage3/LeftMark" unique_id=273076441]
+position = Vector2(1, 1)
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage3/LeftMark" unique_id=2104851271]
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage3/LeftMark" unique_id=1978330341]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Serpiente"
+horizontal_alignment = 1
+
+[node name="RightMark" type="Area2D" parent="Stage3" unique_id=541178194]
+position = Vector2(-125, -27)
+collision_layer = 0
+collision_mask = 3
+
+[node name="StoneSurface" type="Polygon2D" parent="Stage3/RightMark" unique_id=1999621010]
+texture_filter = 1
+position = Vector2(-13, -15)
+texture = ExtResource("7_bridge_floor")
+polygon = PackedVector2Array(38, -8, 22, -11, 21, -8, 3, -5, -5, -1, -11, 3, -10, 3, -15, 9, -17, 18, -13, 23, -14, 26, -9, 30, -6, 34, 3, 38, 20, 38, 35, 32, 39, 18)
+uv = PackedVector2Array(889, 673, 873, 670, 872, 673, 854, 676, 846, 687, 842, 687, 841, 684, 826, 697, 826, 701, 836, 709, 838, 705, 844, 705, 846, 711, 858, 711, 866, 706, 875, 706, 881, 699)
+
+[node name="GlowOutline" type="Line2D" parent="Stage3/RightMark" unique_id=1948280236]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -15)
+points = PackedVector2Array(33, -4, 23, -9, 15, -7, 6, -6, 0, -3, -6, 0, -11, 1, -14, 6, -20, 13, -21, 18, -18, 25, -16, 29, -11, 33, -7, 37, 0, 40, 11, 40, 22, 37, 31, 33, 35, 18, 34, 6)
+width = 3.0
+default_color = Color(1, 0.79, 0.34, 1)
+antialiased = true
+
+[node name="Icon" type="Sprite2D" parent="Stage3/RightMark" unique_id=1577079500]
+modulate = Color(0.94, 0.97, 1, 1)
+texture_filter = 1
+position = Vector2(3, -1.9999962)
+scale = Vector2(0.071, 0.071)
+texture = SubResource("SlabSun")
+
+[node name="Glow" type="PointLight2D" parent="Stage3/RightMark" unique_id=683139554]
+position = Vector2(3, -5)
+color = Color(1, 0.77, 0.4, 1)
+energy = 0.0
+texture = ExtResource("6_soft_light")
+texture_scale = 0.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stage3/RightMark" unique_id=260326004]
+position = Vector2(-1, -1)
+shape = SubResource("MarkShape")
+
+[node name="SymbolLabel" type="Label" parent="Stage3/RightMark" unique_id=1611544326]
+visible = false
+offset_left = -80.0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Sol"
+horizontal_alignment = 1
+
+[node name="HiddenRelic" type="Area2D" parent="." unique_id=1077064634]
+position = Vector2(32, 1096)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HiddenRelic" unique_id=286550189]
+shape = SubResource("RelicShape")
+
+[node name="Icon" type="Sprite2D" parent="HiddenRelic" unique_id=1179692018]
+visible = false
+z_index = 4
+texture_filter = 1
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_relic")
+
+[node name="Prompt" type="Label" parent="HiddenRelic" unique_id=1096894275]
+visible = false
+offset_left = -150.0
+offset_top = -105.0
+offset_right = 150.0
+offset_bottom = -65.0
+theme_override_colors/font_color = Color(0.98, 0.84, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "E · Recoger reliquia"
+horizontal_alignment = 1
+
+[node name="ChallengeUI" type="CanvasLayer" parent="." unique_id=477498366]
+
+[node name="MistakeFlash" type="ColorRect" parent="ChallengeUI" unique_id=641286285]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.18, 0.28, 1)
+
+[node name="InscriptionPanel" type="Panel" parent="ChallengeUI" unique_id=781434470]
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 1.0
+anchor_right = 0.87
+anchor_bottom = 1.0
+offset_top = -199.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InscriptionFrame")
+
+[node name="Title" type="Label" parent="ChallengeUI/InscriptionPanel" unique_id=2095194273]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 11.0
+offset_right = -28.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.91, 0.77, 0.46, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 27
+text = "Inscripción ancestral"
+
+[node name="Hint" type="Label" parent="ChallengeUI/InscriptionPanel" unique_id=1926952040]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 51.0
+offset_right = -30.0
+offset_bottom = -17.0
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6509804)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+autowrap_mode = 3

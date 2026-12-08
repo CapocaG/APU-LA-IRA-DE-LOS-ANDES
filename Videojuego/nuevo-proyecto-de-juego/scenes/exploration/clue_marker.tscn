@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/exploration/clue_marker.gd" id="1_marker"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_discovery"]
+radius = 48.0
+
+[node name="ClueMarker" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_marker")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_discovery")
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -59.0
+offset_right = 100.0
+offset_bottom = -31.0
+theme_override_colors/font_color = Color(0.98, 0.82, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.13, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="."]
+offset_left = -180.0
+offset_top = -159.0
+offset_right = 180.0
+offset_bottom = -66.0
+theme_override_colors/font_color = Color(0.95, 0.93, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3

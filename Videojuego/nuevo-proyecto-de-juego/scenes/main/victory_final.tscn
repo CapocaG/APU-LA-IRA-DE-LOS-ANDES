@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://bky1aokrylj5w"]
 
 [ext_resource type="Script" uid="uid://dtqrl6ltd1q22" path="res://scripts/main/victory_final.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bh55op43vpnrk" path="res://Assets/ui/endings/victory_landscape.png" id="2_4w8an"]
+[ext_resource type="FontFile" uid="uid://31jst86mgp48" path="res://Assets/fonts/PirataOne-Regular.ttf" id="3_bno4n"]
+[ext_resource type="Texture2D" uid="uid://d0poumisynabh" path="res://Assets/ui/buttons/Apu_Button_Normal.png" id="4_hljrl"]
+[ext_resource type="Texture2D" uid="uid://c45v5g3q1kir8" path="res://Assets/ui/buttons/Apu_Button_Pressed.png" id="5_5wptv"]
+[ext_resource type="Texture2D" uid="uid://r60tuvihij35" path="res://Assets/ui/buttons/Apu_Button_Hover.png" id="6_jpxp0"]
 
 [node name="VictoryFinal" type="Control" unique_id=1829158593]
 layout_mode = 3
@@ -11,11 +16,72 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="." unique_id=478244736]
+[node name="Background" type="TextureRect" parent="." unique_id=1779566189]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.045, 0.075, 0.13, 1)
+mouse_filter = 2
+texture = ExtResource("2_4w8an")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="." unique_id=1053554525]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -42.0
+offset_right = 550.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98039216, 0.9411765, 0.83137256, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.12, 0.13, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_bno4n")
+theme_override_font_sizes/font_size = 46
+text = "EL EQUILIBRIO HA SIDO RESTAURADO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=5504941]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 124.0
+offset_right = 160.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_hljrl")
+texture_pressed = ExtResource("5_5wptv")
+texture_hover = ExtResource("6_jpxp0")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuButton" unique_id=1899669514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.69, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.11, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_bno4n")
+theme_override_font_sizes/font_size = 30
+text = "Volver al menú"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="MenuButton" to="." method="_return_to_menu"]

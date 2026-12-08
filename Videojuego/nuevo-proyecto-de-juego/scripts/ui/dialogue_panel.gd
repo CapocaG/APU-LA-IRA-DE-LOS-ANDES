@@ -17,6 +17,7 @@ var dialogue_lines: Array[String] = []
 var dialogue_index: int = 0
 var reveal_progress: float = 0.0
 var panel_tween: Tween
+var inventory_visibility: Dictionary = {}
 
 func _ready() -> void:
 	advance_button.pressed.connect(advance_dialogue)
@@ -52,6 +53,7 @@ func start_dialogue(npc: Node2D, player: CharacterBody2D, speaker: String, lines
 	portrait.play(&"hablar")
 	current_npc.set_talking(true)
 	current_player.set_dialogue_active(true)
+	_hide_inventory_bars()
 	show_line()
 	show()
 	modulate.a = 0.0
@@ -88,6 +90,7 @@ func close_dialogue() -> void:
 	dialogue_open = false
 	if panel_tween and panel_tween.is_running():
 		panel_tween.kill()
+	_restore_inventory_bars()
 	hide()
 	if is_instance_valid(current_npc):
 		current_npc.set_talking(false)
@@ -96,3 +99,19 @@ func close_dialogue() -> void:
 	dialogue_finished.emit(current_npc)
 	current_npc = null
 	current_player = null
+	
+func _hide_inventory_bars() -> void:
+	inventory_visibility.clear()
+	for bar in get_tree().get_nodes_in_group("inventory_bar"):
+		if bar is Control:
+			inventory_visibility[bar] = bar.visible
+			bar.hide()
+
+func _restore_inventory_bars() -> void:
+	for bar in inventory_visibility:
+		if is_instance_valid(bar):
+			bar.visible = (inventory_visibility[bar] == true)
+	inventory_visibility.clear()
+
+func _exit_tree() -> void:
+	_restore_inventory_bars()

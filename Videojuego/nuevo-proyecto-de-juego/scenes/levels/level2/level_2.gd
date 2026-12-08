@@ -4,11 +4,12 @@ extends Node2D
 
 @export_file("*.tscn") var next_level_path: String = "res://scenes/levels/level_2.tscn"
 @export var next_level_title: String = "Nivel II: Dominios de Illapa"
-@export var transition_video: VideoStream # Opcional: arrastra aquí un archivo .ogv si tienes uno
+@export var transition_video: VideoStream 
 @export var is_final_level: bool = false
 
 @export_group("Final Level Ending")
 @export_file("*.tscn") var main_menu_path: String = "res://scenes/main/gestor_escena.tscn"
+@export_file("*.tscn") var victory_scene_path: String = "res://scenes/main/victory_final.tscn"
 @export var final_chapter_title: String = "FIN - APU: LA IRA DE LOS ANDES"
 
 @onready var exit_portal: Area2D = $ExitPortal
@@ -90,9 +91,13 @@ func _on_exit_portal_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") or body.name == "Player":
 		entering_portal = true
 
-		# Inmoviliza a Kuya para que no siga caminando durante la animación
+	
 		body.set_physics_process(false)
 		body.set_process_unhandled_input(false)
+		
+		var level_music: AudioStreamPlayer = get_node_or_null("Level2Music")
+		if level_music != null and level_music.playing:
+			create_tween().tween_property(level_music, "volume_db", -40.0, 0.65)
 
 		# Efecto de succión hacia el centro del vórtice
 		var vortex_center := exit_portal.global_position + Vector2(0, -16)
@@ -104,15 +109,24 @@ func _on_exit_portal_body_entered(body: Node2D) -> void:
 		await suck_tween.finished
 
 		if is_final_level:
+			if not ResourceLoader.exists(victory_scene_path):
+				push_error("No se encontró la escena de victoria: " + victory_scene_path)
+				_on_player_game_over(true)
+				return
 			if LanSession.active:
 				LanSession.finish_cooperative_run()
 			else:
 				SaveManager.finish_run()
-				SceneTransition.change_level(main_menu_path, final_chapter_title, transition_video)
+				SceneTransition.change_level(victory_scene_path, final_chapter_title, transition_video)
 		elif ResourceLoader.exists(next_level_path):
 			SceneTransition.change_level(next_level_path, next_level_title, transition_video)
 		else:
 			push_error("Ruta de Nivel 2 inválida: " + next_level_path)
+
+func _stop_level_audio() -> void:
+	for audio_node in find_children("*", "", true, false):
+		if audio_node is AudioStreamPlayer or audio_node is AudioStreamPlayer2D:
+			audio_node.call("stop")
 
 func _on_player_game_over(victoria: bool) -> void:
 	if get_node_or_null("HealthCanvas/EscenaFinal") != null:
