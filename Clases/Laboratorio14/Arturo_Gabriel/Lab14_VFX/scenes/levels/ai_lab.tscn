@@ -1,0 +1,319 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/ai_lab.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="3"]
+[ext_resource type="Script" path="res://ui/health_hud.gd" id="4"]
+[ext_resource type="Resource" path="res://resources/characters/scout_stats.tres" id="5"]
+
+[ext_resource type="Script" path="res://ui/health_hud_binder.gd" id="hud_binder"]
+[ext_resource type="Script" path="res://ui/level_navigation_hint.gd" id="level_hint"]
+
+[sub_resource type="RectangleShape2D" id="West"]
+size = Vector2(710, 132)
+
+[sub_resource type="RectangleShape2D" id="East"]
+size = Vector2(457, 132)
+
+[sub_resource type="RectangleShape2D" id="Obstacle"]
+size = Vector2(22, 58)
+
+[sub_resource type="RectangleShape2D" id="Boundary"]
+size = Vector2(24, 480)
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+bg_color = Color(0.15, 0.20, 0.26, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0.38, 0.90, 0.73, 1)
+
+[node name="AILab" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sky" type="Polygon2D" parent="Backdrop"]
+color = Color(0.057, 0.082, 0.12, 1)
+polygon = PackedVector2Array(-3000, -2000, 4000, -2000, 4000, 2500, -3000, 2500)
+
+[node name="Bay" type="Polygon2D" parent="Backdrop"]
+color = Color(0.082, 0.126, 0.177, 1)
+polygon = PackedVector2Array(0, 262, 1280, 262, 1280, 542, 0, 542)
+
+[node name="Beam" type="Polygon2D" parent="Backdrop"]
+color = Color(0.15, 0.21, 0.27, 1)
+polygon = PackedVector2Array(0, 258, 1280, 258, 1280, 262, 0, 262)
+
+[node name="Column0" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(35, 262, 41, 262, 41, 542, 35, 542)
+
+[node name="Column1" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(170, 262, 176, 262, 176, 542, 170, 542)
+
+[node name="Column2" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(305, 262, 311, 262, 311, 542, 305, 542)
+
+[node name="Column3" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(440, 262, 446, 262, 446, 542, 440, 542)
+
+[node name="Column4" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(575, 262, 581, 262, 581, 542, 575, 542)
+
+[node name="Column5" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(710, 262, 716, 262, 716, 542, 710, 542)
+
+[node name="Column6" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(845, 262, 851, 262, 851, 542, 845, 542)
+
+[node name="Column7" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(980, 262, 986, 262, 986, 542, 980, 542)
+
+[node name="Column8" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(1115, 262, 1121, 262, 1121, 542, 1115, 542)
+
+[node name="Column9" type="Polygon2D" parent="Backdrop"]
+color = Color(0.11, 0.16, 0.21, 1)
+polygon = PackedVector2Array(1250, 262, 1256, 262, 1256, 542, 1250, 542)
+
+[node name="WestPlatform" type="StaticBody2D" parent="."]
+position = Vector2(367, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestPlatform"]
+shape = SubResource("West")
+
+[node name="Surface" type="Polygon2D" parent="WestPlatform"]
+color = Color(0.15, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-355.0, -66.0, 355.0, -66.0, 355.0, 66.0, -355.0, 66.0)
+
+[node name="Top" type="Polygon2D" parent="WestPlatform"]
+color = Color(0.38, 0.61, 0.70, 1)
+polygon = PackedVector2Array(-355.0, -66.0, 355.0, -66.0, 355.0, -62.0, -355.0, -62.0)
+
+[node name="EastPlatform" type="StaticBody2D" parent="."]
+position = Vector2(1039.5, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastPlatform"]
+shape = SubResource("East")
+
+[node name="Surface" type="Polygon2D" parent="EastPlatform"]
+color = Color(0.15, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-228.5, -66.0, 228.5, -66.0, 228.5, 66.0, -228.5, 66.0)
+
+[node name="Top" type="Polygon2D" parent="EastPlatform"]
+color = Color(0.38, 0.61, 0.70, 1)
+polygon = PackedVector2Array(-228.5, -66.0, 228.5, -66.0, 228.5, -62.0, -228.5, -62.0)
+
+[node name="SightWall" type="StaticBody2D" parent="."]
+position = Vector2(492, 513)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SightWall"]
+shape = SubResource("Obstacle")
+
+[node name="Surface" type="Polygon2D" parent="SightWall"]
+color = Color(0.15, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-11.0, -29.0, 11.0, -29.0, 11.0, 29.0, -11.0, 29.0)
+
+[node name="Top" type="Polygon2D" parent="SightWall"]
+color = Color(0.38, 0.61, 0.70, 1)
+polygon = PackedVector2Array(-11.0, -29.0, 11.0, -29.0, 11.0, -25.0, -11.0, -25.0)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(0, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("Boundary")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(1280, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("Boundary")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(580, 525)
+
+[node name="PatrolA" type="Marker2D" parent="."]
+position = Vector2(190, 525)
+
+[node name="PatrolB" type="Marker2D" parent="."]
+position = Vector2(330, 525)
+
+[node name="PatrolC" type="Marker2D" parent="."]
+position = Vector2(423, 525)
+
+[node name="PatrolD" type="Marker2D" parent="."]
+position = Vector2(905, 525)
+
+[node name="PatrolE" type="Marker2D" parent="."]
+position = Vector2(1075, 525)
+
+[node name="PatrolF" type="Marker2D" parent="."]
+position = Vector2(1195, 525)
+
+[node name="PatrolAMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(186, 548, 194, 548, 190, 553)
+
+[node name="PatrolBMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(326, 548, 334, 548, 330, 553)
+
+[node name="PatrolCMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(419, 548, 427, 548, 423, 553)
+
+[node name="PatrolDMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(901, 548, 909, 548, 905, 553)
+
+[node name="PatrolEMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(1071, 548, 1079, 548, 1075, 553)
+
+[node name="PatrolFMark" type="Polygon2D" parent="."]
+color = Color(0.74, 0.58, 0.36, 1)
+polygon = PackedVector2Array(1191, 548, 1199, 548, 1195, 553)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(580, 525)
+
+[node name="Camera2D" parent="Player" index="5"]
+enabled = false
+
+[node name="EnemyWest" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("3")]
+position = Vector2(285, 525)
+patrol_points = [NodePath("../PatrolA"), NodePath("../PatrolB"), NodePath("../PatrolC")]
+
+[node name="EnemyEast" parent="." node_paths=PackedStringArray("patrol_points") instance=ExtResource("3")]
+position = Vector2(1035, 525)
+patrol_points = [NodePath("../PatrolD"), NodePath("../PatrolE"), NodePath("../PatrolF")]
+stats = ExtResource("5")
+chase_speed = 182.0
+idle_duration = 0.52
+attack_cooldown = 0.75
+leash_distance = 230.0
+
+[node name="AnimatedSprite2D" parent="EnemyEast/Visuals" index="0"]
+modulate = Color(0.65, 1, 0.79, 1)
+
+[node name="HitboxComponent" parent="EnemyEast" index="9"]
+attack_data = ExtResource("5")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HealthHUD" type="Control" parent="HUD"]
+offset_left = 48.0
+offset_top = 95.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/HealthHUD"]
+offset_top = 31.0
+offset_right = 250.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarBack")
+theme_override_styles/fill = SubResource("BarFill")
+show_percentage = false
+
+[node name="Readout" type="Label" parent="HUD/HealthHUD"]
+offset_left = 0.0
+offset_top = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 18
+text = "Vida"
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 46.0
+offset_top = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 37
+text = "Laboratorio de IA enemiga"
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 48.0
+offset_top = 151.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.64, 0.41, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+
+[node name="WestTitle" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 281.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 26
+text = "Centinela"
+
+[node name="WestDetail" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 314.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+text = "Patrulla y pérdida de visión"
+
+[node name="EastTitle" type="Label" parent="."]
+offset_left = 850.0
+offset_top = 281.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 26
+text = "Explorador"
+
+[node name="EastDetail" type="Label" parent="."]
+offset_left = 850.0
+offset_top = 314.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+text = "Patrulla junto al borde"
+
+[node name="WallCaption" type="Label" parent="."]
+offset_left = 432.0
+offset_top = 444.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = "Muro de visión"
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 47.0
+offset_top = 686.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.69, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 18
+text = "A / D  Moverse       Espacio  Saltar       Mayús  Dash       J  Ataque       K  Ataque pesado"
+
+
+[node name="HealthHUDBinder" type="Node" parent="." node_paths=PackedStringArray("health", "hud")]
+script = ExtResource("hud_binder")
+health = NodePath("../Player/HealthComponent")
+hud = NodePath("../HUD/HealthHUD")
+
+[node name="LevelNavigationHint" type="Label" parent="HUD"]
+offset_left = 900.0
+offset_top = 642.0
+offset_right = 1233.0
+offset_bottom = 700.0
+mouse_filter = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.73, 0.81, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+script = ExtResource("level_hint")
+
+[editable path="Player"]
+[editable path="EnemyEast"]

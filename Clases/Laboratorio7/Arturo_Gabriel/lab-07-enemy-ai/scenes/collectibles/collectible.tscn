@@ -6,6 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_r030d"]
 
 [node name="Collectible" type="Area2D" unique_id=1756152808 groups=["collectible"]]
+collision_mask = 2
 script = ExtResource("1_lb3xb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1666491001]

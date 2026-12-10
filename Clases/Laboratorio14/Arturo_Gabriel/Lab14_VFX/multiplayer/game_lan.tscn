@@ -1,0 +1,260 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://multiplayer/game_lan.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RailX"]
+size = Vector2(1210, 16)
+
+[sub_resource type="RectangleShape2D" id="RailY"]
+size = Vector2(16, 487)
+
+[sub_resource type="RectangleShape2D" id="Obstacle"]
+size = Vector2(115, 91)
+
+[node name="GameLAN" type="Node2D"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+z_index = -3
+
+[node name="Background" type="Polygon2D" parent="World"]
+color = Color(0.048, 0.075, 0.13, 1)
+polygon = PackedVector2Array(-2400, -1900, 4300, -1900, 4300, 2600, -2400, 2600)
+
+[node name="Floor" type="Polygon2D" parent="World"]
+color = Color(0.093, 0.16, 0.24, 1)
+polygon = PackedVector2Array(39, 147, 1241, 147, 1241, 631, 39, 631)
+
+[node name="GridV1" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(99, 147, 100, 147, 100, 631, 99, 631)
+
+[node name="GridV2" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(159, 147, 160, 147, 160, 631, 159, 631)
+
+[node name="GridV3" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(219, 147, 220, 147, 220, 631, 219, 631)
+
+[node name="GridV4" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(279, 147, 280, 147, 280, 631, 279, 631)
+
+[node name="GridV5" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(339, 147, 340, 147, 340, 631, 339, 631)
+
+[node name="GridV6" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(399, 147, 400, 147, 400, 631, 399, 631)
+
+[node name="GridV7" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(459, 147, 460, 147, 460, 631, 459, 631)
+
+[node name="GridV8" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(519, 147, 520, 147, 520, 631, 519, 631)
+
+[node name="GridV9" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(579, 147, 580, 147, 580, 631, 579, 631)
+
+[node name="GridV10" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(639, 147, 640, 147, 640, 631, 639, 631)
+
+[node name="GridV11" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(699, 147, 700, 147, 700, 631, 699, 631)
+
+[node name="GridV12" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(759, 147, 760, 147, 760, 631, 759, 631)
+
+[node name="GridV13" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(819, 147, 820, 147, 820, 631, 819, 631)
+
+[node name="GridV14" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(879, 147, 880, 147, 880, 631, 879, 631)
+
+[node name="GridV15" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(939, 147, 940, 147, 940, 631, 939, 631)
+
+[node name="GridV16" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(999, 147, 1000, 147, 1000, 631, 999, 631)
+
+[node name="GridV17" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(1059, 147, 1060, 147, 1060, 631, 1059, 631)
+
+[node name="GridV18" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(1119, 147, 1120, 147, 1120, 631, 1119, 631)
+
+[node name="GridV19" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(1179, 147, 1180, 147, 1180, 631, 1179, 631)
+
+[node name="GridH1" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 207, 1241, 207, 1241, 208, 39, 208)
+
+[node name="GridH2" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 267, 1241, 267, 1241, 268, 39, 268)
+
+[node name="GridH3" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 327, 1241, 327, 1241, 328, 39, 328)
+
+[node name="GridH4" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 387, 1241, 387, 1241, 388, 39, 388)
+
+[node name="GridH5" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 447, 1241, 447, 1241, 448, 39, 448)
+
+[node name="GridH6" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 507, 1241, 507, 1241, 508, 39, 508)
+
+[node name="GridH7" type="Polygon2D" parent="World"]
+color = Color(0.114, 0.188, 0.267, 1)
+polygon = PackedVector2Array(39, 567, 1241, 567, 1241, 568, 39, 568)
+
+[node name="North" type="StaticBody2D" parent="World"]
+position = Vector2(640, 145)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/North"]
+shape = SubResource("RailX")
+
+[node name="Frame" type="Polygon2D" parent="World/North"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-605.0, -8.0, 605.0, -8.0, 605.0, 8.0, -605.0, 8.0)
+
+[node name="Highlight" type="Polygon2D" parent="World/North"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-605.0, -8.0, 605.0, -8.0, 605.0, -5.0, -605.0, -5.0)
+
+[node name="South" type="StaticBody2D" parent="World"]
+position = Vector2(640, 636)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/South"]
+shape = SubResource("RailX")
+
+[node name="Frame" type="Polygon2D" parent="World/South"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-605.0, -8.0, 605.0, -8.0, 605.0, 8.0, -605.0, 8.0)
+
+[node name="Highlight" type="Polygon2D" parent="World/South"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-605.0, -8.0, 605.0, -8.0, 605.0, -5.0, -605.0, -5.0)
+
+[node name="West" type="StaticBody2D" parent="World"]
+position = Vector2(38, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/West"]
+shape = SubResource("RailY")
+
+[node name="Frame" type="Polygon2D" parent="World/West"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-8.0, -243.5, 8.0, -243.5, 8.0, 243.5, -8.0, 243.5)
+
+[node name="Highlight" type="Polygon2D" parent="World/West"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-8.0, -243.5, 8.0, -243.5, 8.0, -240.5, -8.0, -240.5)
+
+[node name="East" type="StaticBody2D" parent="World"]
+position = Vector2(1242, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/East"]
+shape = SubResource("RailY")
+
+[node name="Frame" type="Polygon2D" parent="World/East"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-8.0, -243.5, 8.0, -243.5, 8.0, 243.5, -8.0, 243.5)
+
+[node name="Highlight" type="Polygon2D" parent="World/East"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-8.0, -243.5, 8.0, -243.5, 8.0, -240.5, -8.0, -240.5)
+
+[node name="WallA" type="StaticBody2D" parent="World"]
+position = Vector2(414, 361)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallA"]
+shape = SubResource("Obstacle")
+
+[node name="Frame" type="Polygon2D" parent="World/WallA"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-57.5, -45.5, 57.5, -45.5, 57.5, 45.5, -57.5, 45.5)
+
+[node name="Highlight" type="Polygon2D" parent="World/WallA"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-57.5, -45.5, 57.5, -45.5, 57.5, -42.5, -57.5, -42.5)
+
+[node name="WallB" type="StaticBody2D" parent="World"]
+position = Vector2(865, 427)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallB"]
+shape = SubResource("Obstacle")
+
+[node name="Frame" type="Polygon2D" parent="World/WallB"]
+color = Color(0.17, 0.26, 0.36, 1)
+polygon = PackedVector2Array(-57.5, -45.5, 57.5, -45.5, 57.5, 45.5, -57.5, 45.5)
+
+[node name="Highlight" type="Polygon2D" parent="World/WallB"]
+color = Color(0.32, 0.48, 0.57, 1)
+polygon = PackedVector2Array(-57.5, -45.5, 57.5, -45.5, 57.5, -42.5, -57.5, -42.5)
+
+[node name="CenterSignal" type="Polygon2D" parent="World"]
+color = Color(0.31, 0.56, 0.60, 1)
+polygon = PackedVector2Array(623, 385, 657, 385, 657, 388, 623, 388)
+
+[node name="CrossSignal" type="Polygon2D" parent="World"]
+color = Color(0.31, 0.56, 0.60, 1)
+polygon = PackedVector2Array(638, 370, 641, 370, 641, 404, 638, 404)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Point1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(212, 258)
+
+[node name="Pad1" type="Polygon2D" parent="World"]
+color = Color(0.40,0.89,0.81, 1)
+polygon = PackedVector2Array(183, 274, 183, 278, 241, 278, 241, 274)
+
+[node name="Point2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1068, 258)
+
+[node name="Pad2" type="Polygon2D" parent="World"]
+color = Color(0.98,0.70,0.40, 1)
+polygon = PackedVector2Array(1039, 274, 1039, 278, 1097, 278, 1097, 274)
+
+[node name="Point3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(212, 526)
+
+[node name="Pad3" type="Polygon2D" parent="World"]
+color = Color(0.67,0.72,1, 1)
+polygon = PackedVector2Array(183, 542, 183, 546, 241, 546, 241, 542)
+
+[node name="Point4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1068, 526)
+
+[node name="Pad4" type="Polygon2D" parent="World"]
+color = Color(0.95,0.55,0.68, 1)
+polygon = PackedVector2Array(1039, 542, 1039, 546, 1097, 546, 1097, 542)
+
+[node name="Players" type="Node2D" parent="."]
+
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+spawn_limit = 4

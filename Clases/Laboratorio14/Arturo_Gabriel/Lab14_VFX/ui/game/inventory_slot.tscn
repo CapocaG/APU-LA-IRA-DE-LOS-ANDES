@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/game/inventory_slot.gd" id="1"]
+
+[node name="Slot" type="Button"]
+custom_minimum_size = Vector2(78, 51)
+focus_mode = 2
+toggle_mode = true
+text = "–"
+script = ExtResource("1")

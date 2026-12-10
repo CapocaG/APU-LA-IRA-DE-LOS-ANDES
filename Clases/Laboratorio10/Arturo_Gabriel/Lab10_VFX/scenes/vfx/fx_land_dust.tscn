@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/vfx_burst.gd" id="main"]
+[ext_resource type="Texture2D" path="res://materials/particle_dot.tres" id="dot"]
+[ext_resource type="ParticleProcessMaterial" path="res://materials/dust_particles.tres" id="dust_particles"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Visible"]
+light_mode = 1
+
+[node name="FX_LandDust" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_index = 5
+script = ExtResource("main")
+emitters = [NodePath("Dust")]
+
+[node name="Dust" type="GPUParticles2D" parent="."]
+material = SubResource("Visible")
+emitting = false
+amount = 16
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.94
+randomness = 0.16
+local_coords = false
+visibility_rect = Rect2(-320, -260, 640, 520)
+process_material = ExtResource("dust_particles")
+texture = ExtResource("dot")

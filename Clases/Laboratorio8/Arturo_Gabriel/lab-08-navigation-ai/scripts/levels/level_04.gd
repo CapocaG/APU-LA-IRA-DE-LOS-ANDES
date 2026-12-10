@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var player: CharacterBody2D = $Player
+@onready var player: CombatPlayer = $Player
 @onready var player_spawn: Marker2D = $PlayerSpawn
 var respawn_position: Vector2
 func _ready() -> void:
@@ -25,5 +25,4 @@ func _on_checkpoint_activated(
 ) -> void:
 	respawn_position = new_spawn_position
 func _respawn_player() -> void:
-	player.global_position = respawn_position
-	player.velocity = Vector2.ZERO
+	player.respawn_at(respawn_position)

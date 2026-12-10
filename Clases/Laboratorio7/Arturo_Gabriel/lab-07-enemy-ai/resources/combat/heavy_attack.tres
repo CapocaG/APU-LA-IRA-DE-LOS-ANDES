@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+damage = 35.0
+knockback_force = 340.0
+hitstun_time = 0.28
+invulnerability_time = 0.45

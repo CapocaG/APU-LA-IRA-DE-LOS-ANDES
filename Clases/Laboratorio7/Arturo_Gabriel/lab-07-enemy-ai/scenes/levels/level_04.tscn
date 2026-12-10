@@ -322,8 +322,10 @@ tile_set = SubResource("TileSet_r030d")
 position = Vector2(20, 477)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=583279171]
+position = Vector2(20, 477)
 
 [node name="Hazard" type="Area2D" parent="." unique_id=364690205]
+collision_mask = 2
 script = ExtResource("4_j6e47")
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazard" unique_id=2140754703]
@@ -332,6 +334,7 @@ script = ExtResource("4_j6e47")
 shape = SubResource("RectangleShape2D_ypi4k")
 
 [node name="Checkpoint" type="Area2D" parent="." unique_id=1472812851]
+collision_mask = 2
 script = ExtResource("5_j6e47")
 
 [node name="Sprite2D" type="Sprite2D" parent="Checkpoint" unique_id=367314320]

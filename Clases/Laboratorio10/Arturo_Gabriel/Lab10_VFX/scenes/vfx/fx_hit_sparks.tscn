@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/vfx_burst.gd" id="main"]
+[ext_resource type="Texture2D" path="res://materials/particle_dot.tres" id="dot"]
+[ext_resource type="ParticleProcessMaterial" path="res://materials/spark_particles.tres" id="spark_particles"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Visible"]
+light_mode = 1
+
+[node name="FX_HitSparks" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_index = 5
+script = ExtResource("main")
+emitters = [NodePath("Sparks")]
+
+[node name="Sparks" type="GPUParticles2D" parent="."]
+material = SubResource("Additive")
+emitting = false
+amount = 24
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.94
+randomness = 0.16
+local_coords = false
+visibility_rect = Rect2(-320, -260, 640, 520)
+process_material = ExtResource("spark_particles")
+texture = ExtResource("dot")

@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campaign/campaign_level.gd" id="main"]
+[ext_resource type="Resource" path="res://resources/levels/level_01.tres" id="data"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/campaign/checkpoint.tscn" id="cp"]
+[ext_resource type="PackedScene" path="res://scenes/campaign/collectible.tscn" id="gem"]
+
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="game_ui"]
+
+[ext_resource type="Script" path="res://scripts/hitbox_component.gd" id="trap_hit"]
+[ext_resource type="Resource" path="res://resources/combat/hazard_attack.tres" id="trap_attack"]
+
+[sub_resource type="RectangleShape2D" id="TrapShape"]
+size = Vector2(57, 23)
+
+[sub_resource type="RectangleShape2D" id="Floor0"]
+size = Vector2(510, 105)
+
+[sub_resource type="RectangleShape2D" id="Floor1"]
+size = Vector2(352, 105)
+
+[sub_resource type="RectangleShape2D" id="Floor2"]
+size = Vector2(256, 105)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(24, 800)
+
+[sub_resource type="RectangleShape2D" id="Exit"]
+size = Vector2(40, 78)
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("main")
+data = ExtResource("data")
+background = Color(0.19, 0.22, 0.30, 1)
+accent = Color(0.98, 0.70, 0.47, 1)
+
+[node name="Platform0" type="StaticBody2D" parent="."]
+position = Vector2(275.0, 594.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform0"]
+shape = SubResource("Floor0")
+
+[node name="Rock" type="Polygon2D" parent="Platform0"]
+color = Color(0.19, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-255.0, -52.5, 255.0, -52.5, 255.0, 52.5, -255.0, 52.5)
+
+[node name="Rim" type="Polygon2D" parent="Platform0"]
+color = Color(0.98, 0.70, 0.47, 1)
+polygon = PackedVector2Array(-255.0, -52.5, 255.0, -52.5, 255.0, -48.5, -255.0, -48.5)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(764.0, 574.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("Floor1")
+
+[node name="Rock" type="Polygon2D" parent="Platform1"]
+color = Color(0.19, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-176.0, -52.5, 176.0, -52.5, 176.0, 52.5, -176.0, 52.5)
+
+[node name="Rim" type="Polygon2D" parent="Platform1"]
+color = Color(0.98, 0.70, 0.47, 1)
+polygon = PackedVector2Array(-176.0, -52.5, 176.0, -52.5, 176.0, -48.5, -176.0, -48.5)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(1128.0, 595.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("Floor2")
+
+[node name="Rock" type="Polygon2D" parent="Platform2"]
+color = Color(0.19, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-128.0, -52.5, 128.0, -52.5, 128.0, 52.5, -128.0, 52.5)
+
+[node name="Rim" type="Polygon2D" parent="Platform2"]
+color = Color(0.98, 0.70, 0.47, 1)
+polygon = PackedVector2Array(-128.0, -52.5, 128.0, -52.5, 128.0, -48.5, -128.0, -48.5)
+
+[node name="Border0" type="StaticBody2D" parent="."]
+position = Vector2(6, 385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border0"]
+shape = SubResource("Wall")
+
+[node name="Border1" type="StaticBody2D" parent="."]
+position = Vector2(1271, 385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border1"]
+shape = SubResource("Wall")
+
+[node name="DefaultSpawn" type="Marker2D" parent="."]
+position = Vector2(96, 523)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(96, 523)
+
+[node name="Camera2D" parent="Player" index="5"]
+enabled = false
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(340, 511)
+checkpoint_id = &"cp_01"
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(795, 491)
+checkpoint_id = &"cp_02"
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+
+[node name="Gem1" parent="Collectibles" instance=ExtResource("gem")]
+position = Vector2(228, 519)
+item_id = "level_01/gem_01"
+inventory_item = "potion_small"
+
+[node name="Gem2" parent="Collectibles" instance=ExtResource("gem")]
+position = Vector2(671, 499)
+item_id = "level_01/gem_02"
+inventory_item = "key_blue"
+
+[node name="Gem3" parent="Collectibles" instance=ExtResource("gem")]
+position = Vector2(1113, 520)
+item_id = "level_01/gem_03"
+inventory_item = "coin_bundle"
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(1213, 504)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("Exit")
+
+[node name="Door" type="Polygon2D" parent="Exit"]
+color = Color(0.98, 0.70, 0.47, 1)
+polygon = PackedVector2Array(-19, 39, -19, -17, 0, -32, 19, -17, 19, 39)
+
+[node name="Interior" type="Polygon2D" parent="Exit"]
+color = Color(0.19, 0.22, 0.30, 1)
+polygon = PackedVector2Array(-14, 36, -14, -14, 0, -25, 14, -14, 14, 36)
+
+[node name="Arrow" type="Polygon2D" parent="Exit"]
+color = Color(0.98, 0.70, 0.47, 1)
+polygon = PackedVector2Array(-8, 0, 5, 0, 0, -5, 4, -5, 10, 2, 4, 9, 0, 9, 5, 4, -8, 4)
+
+[node name="Trap" type="Node2D" parent="."]
+position = Vector2(455, 542)
+
+[node name="Spikes" type="Polygon2D" parent="Trap"]
+color = Color(0.43, 0.29, 0.37, 1)
+polygon = PackedVector2Array(-29, 0, -20, -15, -11, 0, -3, -13, 6, 0, 14, -15, 24, 0)
+
+[node name="Hitbox" type="Area2D" parent="Trap" node_paths=PackedStringArray("source")]
+position = Vector2(0, -10)
+collision_layer = 32
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("trap_hit")
+attack_data = ExtResource("trap_attack")
+source = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Hitbox"]
+shape = SubResource("TrapShape")
+
+[node name="HUD" parent="." instance=ExtResource("game_ui")]
+
+[editable path="Player"]

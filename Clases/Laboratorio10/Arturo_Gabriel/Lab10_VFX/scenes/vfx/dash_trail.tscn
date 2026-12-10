@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ParticleProcessMaterial" path="res://materials/dash_particles.tres" id="dash"]
+[ext_resource type="Texture2D" path="res://materials/particle_dot.tres" id="dot"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Visible"]
+light_mode = 1
+
+[node name="DashTrail" type="GPUParticles2D"]
+material = SubResource("Additive")
+emitting = false
+amount = 24
+lifetime = 0.27
+one_shot = false
+explosiveness = 0.0
+randomness = 0.16
+local_coords = false
+visibility_rect = Rect2(-320, -260, 640, 520)
+process_material = ExtResource("dash")
+texture = ExtResource("dot")
+z_index = -1
