@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://resources/combat/scout_strike.tres" id="attack"]
+
+[resource]
+script = ExtResource("stats")
+max_health = 45.0
+move_speed = 94.0
+basic_attack = ExtResource("attack")

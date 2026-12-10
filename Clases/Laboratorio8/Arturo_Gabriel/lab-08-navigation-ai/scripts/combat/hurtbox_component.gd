@@ -1,25 +1,21 @@
 class_name HurtboxComponent
 extends Area2D
+
 signal hit_received(attack: AttackData, direction: Vector2)
+
 @export var health_component: HealthComponent
-var is_invulnerable: bool = false
-func receive_hit(
-attack: AttackData,
-hit_direction: Vector2
-) -> void:
-	if is_invulnerable:
+
+var invulnerability_remaining: float = 0.0
+
+func _physics_process(delta: float) -> void:
+	invulnerability_remaining = maxf(0.0, invulnerability_remaining - delta)
+
+func receive_hit(attack: AttackData, direction: Vector2) -> void:
+	if invulnerability_remaining > 0.0 or attack == null:
 		return
-	if health_component == null:
-		push_warning("Hurtbox without HealthComponent")
+	if health_component == null or health_component.current_health <= 0.0:
 		return
+	invulnerability_remaining = maxf(0.0, attack.invulnerability_time)
 	health_component.take_damage(attack.damage)
-	hit_received.emit(attack, hit_direction)
-	_start_invulnerability(
-		attack.invulnerability_time
-)
-func _start_invulnerability(duration: float) -> void:
-	if duration <= 0.0:
-		return
-	is_invulnerable = true
-	await get_tree().create_timer(duration).timeout
-	is_invulnerable = false
+	if health_component.current_health > 0.0:
+		hit_received.emit(attack, direction)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = "potion_small"
+title = "Poción pequeña"
+description = "Recupera 35 puntos de vida. Disponible cuando tienes vida faltante."
+category = "Consumible"
+max_stack = 5
+tint = Color(0.44, 0.87, 0.69, 1)
+value = 35

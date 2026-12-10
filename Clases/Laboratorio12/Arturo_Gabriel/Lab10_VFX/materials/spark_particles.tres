@@ -1,0 +1,27 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.43, 1)
+colors = PackedColorArray(1, 0.92, 0.65, 1, 1, 0.55, 0.27, 0.94, 0.99, 0.19, 0.05, 0)
+
+[sub_resource type="GradientTexture1D" id="FadeTexture"]
+gradient = SubResource("Fade")
+
+[sub_resource type="Curve" id="Scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="ScaleTexture"]
+curve = SubResource("Scale")
+
+[resource]
+particle_flag_disable_z = true
+direction = Vector3(1, 0, 0)
+spread = 52.0
+gravity = Vector3(0, 180, 0)
+initial_velocity_min = 174.0
+initial_velocity_max = 300.0
+scale_min = 0.41
+scale_max = 1.08
+scale_curve = SubResource("ScaleTexture")
+color_ramp = SubResource("FadeTexture")

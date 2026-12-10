@@ -1,3 +1,4 @@
+class_name CombatPlayer
 extends CharacterBody2D
 enum PlayerState {
 IDLE,
@@ -5,7 +6,10 @@ RUN,
 JUMP,
 FALL,
 WALL_SLIDE,
-DASH
+DASH,
+ATTACK,
+HURT,
+DEAD
 }
 var current_state: PlayerState = PlayerState.IDLE
 
@@ -35,10 +39,19 @@ var current_state: PlayerState = PlayerState.IDLE
 @export var dash_duration: float = 0.16
 @export var dash_cooldown: float = 0.45
 
-@onready var animation_tree: AnimationTree = $AnimationTree
-@onready var animation_state_machine: AnimationNodeStateMachinePlayback = (
-animation_tree.get("parameters/playback")
-)
+signal defeated
+
+const SWORD_ATTACK = preload("res://resources/combat/sword_attack.tres")
+const HEAVY_ATTACK = preload("res://resources/combat/heavy_attack.tres")
+
+@onready var health: HealthComponent = $HealthComponent
+@onready var hurtbox: HurtboxComponent = $HurtboxComponent
+@onready var sword_hitbox: HitboxComponent = $AttackOrigin/SwordHitbox
+@onready var attack_origin: Node2D = $AttackOrigin
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+var hurt_remaining: float = 0.0
+var attack_animation: StringName = &"attack"
 
 var jump_buffer_timer: float = 0.0
 var coyote_timer: float = 0.0
@@ -47,13 +60,28 @@ var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var facing_direction: float = 1.0
 
-var was_on_floor: bool = false
-
 func _ready() -> void:
-	animation_tree.active = true
-	animation_state_machine.start("Idle")
+	health.died.connect(_on_died)
+	hurtbox.hit_received.connect(_on_hit_received)
+	animation_player.animation_finished.connect(_on_animation_finished)
+	animated_sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
+	if current_state == PlayerState.DEAD:
+		return
+	$Visuals.visible = int(ceil(hurtbox.invulnerability_remaining / 0.06)) % 2 == 0
+	if current_state == PlayerState.HURT:
+		hurt_remaining -= delta
+		_apply_gravity(delta)
+		move_and_slide()
+		if hurt_remaining <= 0.0:
+			_update_state()
+		return
+	if current_state == PlayerState.ATTACK:
+		_apply_gravity(delta)
+		move_and_slide()
+		return
+
 	_update_coyote_time(delta)
 	_update_jump_buffer(delta)
 	_update_dash(delta)
@@ -64,14 +92,63 @@ func _physics_process(delta: float) -> void:
 		_try_wall_jump()
 		_apply_jump_cut()
 		_apply_wall_slide()
+		_update_facing(facing_direction)
+		if _try_attack():
+			return
 	_try_start_dash()
 	move_and_slide()
-	move_and_slide()
-	if is_on_floor() and not was_on_floor:
-		$AnimationPlayer.play("land_squash")
-		was_on_floor = is_on_floor()
 	_update_state()
-	_update_facing_from_input()
+
+func _try_attack() -> bool:
+	var heavy := Input.is_action_just_pressed("heavy_attack")
+	if not heavy and not Input.is_action_just_pressed("attack"):
+		return false
+	attack_animation = &"heavy_attack" if heavy else &"attack"
+	sword_hitbox.attack_data = HEAVY_ATTACK if heavy else SWORD_ATTACK
+	attack_origin.scale.x = facing_direction
+	_change_state(PlayerState.ATTACK)
+	return true
+
+func _enable_attack_hitbox() -> void:
+	if current_state == PlayerState.ATTACK:
+		$AttackOrigin/SwordArc.show()
+		sword_hitbox.begin_attack()
+
+func _disable_attack_hitbox() -> void:
+	$AttackOrigin/SwordArc.hide()
+	sword_hitbox.end_attack()
+
+func _on_animation_finished(animation: StringName) -> void:
+	if animation == attack_animation and current_state == PlayerState.ATTACK:
+		_update_state()
+
+func _on_hit_received(attack: AttackData, direction: Vector2) -> void:
+	is_dashing = false
+	velocity = direction * attack.knockback_force
+	hurt_remaining = attack.hitstun_time
+	_change_state(PlayerState.HURT)
+
+func _on_died() -> void:
+	is_dashing = false
+	velocity = Vector2.ZERO
+	_change_state(PlayerState.DEAD)
+	$Visuals.show()
+	defeated.emit()
+
+func respawn_at(spawn_position: Vector2) -> void:
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	jump_buffer_timer = 0.0
+	coyote_timer = 0.0
+	is_dashing = false
+	dash_timer = 0.0
+	dash_cooldown_timer = 0.0
+	hurt_remaining = 0.0
+	hurtbox.invulnerability_remaining = 0.0
+	$Visuals.show()
+	health.reset_health()
+	_change_state(PlayerState.IDLE)
+	$Camera2D.reset_smoothing()
 
 
 func _try_start_dash() -> void:
@@ -179,15 +256,22 @@ func _change_state(new_state: PlayerState) -> void:
 	_enter_state(current_state)
 func _enter_state(state: PlayerState) -> void:
 	match state:
-		PlayerState.DASH:
-			animated_sprite.play("dash")
+		PlayerState.ATTACK:
+			velocity.x = 0.0
+			animated_sprite.play(attack_animation)
+			animation_player.play(attack_animation)
+		PlayerState.HURT:
+			animated_sprite.play("hurt")
+		PlayerState.DEAD:
+			animated_sprite.play("dead")
 		_:
 			_play_state_animation()
+
 func _exit_state(state: PlayerState) -> void:
-	match state:
-		PlayerState.DASH:
-			pass
-	
+	if state == PlayerState.ATTACK:
+		_disable_attack_hitbox()
+		animation_player.stop()
+
 func _play_state_animation() -> void:
 	match current_state:
 		PlayerState.IDLE:
@@ -202,11 +286,3 @@ func _play_state_animation() -> void:
 			animated_sprite.play("wall_slide")
 		PlayerState.DASH:
 			animated_sprite.play("dash")
-
-func _update_facing_from_input() -> void:
-	var direction := Input.get_axis(
-		"move_left",
-		"move_right"
-		)
-	if direction != 0.0:
-		animated_sprite.flip_h = direction < 0.0

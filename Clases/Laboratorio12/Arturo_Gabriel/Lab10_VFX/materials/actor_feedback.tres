@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/actor_feedback.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+seed = 31
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="DissolveNoise"]
+width = 128
+height = 128
+noise = SubResource("Noise")
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/noise_texture = SubResource("DissolveNoise")

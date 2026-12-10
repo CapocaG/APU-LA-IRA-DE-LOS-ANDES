@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://7wgdorj7d2r" path="res://scripts/combat/hurtbox_component.gd" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://dyai86g1vngrd" path="res://scripts/hitbox_component.gd" id="10_h17s1"]
 
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.gd" id="11_health"]
+[ext_resource type="Resource" path="res://resources/combat/sword_attack.tres" id="12_attack"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ugbui"]
 atlas = ExtResource("2_qek5x")
 region = Rect2(0, 0, 400, 1340)
@@ -299,95 +302,114 @@ animations = [{
 "loop": 1,
 "name": &"wall_slide",
 "speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ugbui")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_fcs02")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_myrg7")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_kvlxm")}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ugbui")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_ugbui")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_fcs02")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_myrg7")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_kvlxm")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_uf5tr")}],
+"loop": 0,
+"name": &"heavy_attack",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_8ydkj")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_3j4b4")}],
+"loop": 0,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_yj68g")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_ioxgp")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_cnsyf")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_007i1")}],
+"loop": 0,
+"name": &"dead",
+"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c2fln"]
 height = 34.0
 
-[sub_resource type="Animation" id="Animation_qek5x"]
-resource_name = "land_squash"
-length = 0.85
-step = 1.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Visuals/AnimatedSprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
+[sub_resource type="Animation" id="Animation_attack"]
+resource_name = "attack"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/path = NodePath(".")
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 1,
-"values": []
+"times": PackedFloat32Array(0.1, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{"method": &"_enable_attack_hitbox", "args": []}, {"method": &"_disable_attack_hitbox", "args": []}]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
-_data = {
-&"land_squash": SubResource("Animation_qek5x")
+[sub_resource type="Animation" id="Animation_heavy_attack"]
+resource_name = "heavy_attack"
+length = 0.75
+tracks/0/type = "method"
+tracks/0/path = NodePath(".")
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{"method": &"_enable_attack_hitbox", "args": []}, {"method": &"_disable_attack_hitbox", "args": []}]
 }
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_qek5x"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_combat"]
+_data = {&"attack": SubResource("Animation_attack"), &"heavy_attack": SubResource("Animation_heavy_attack")}
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_5gtgg"]
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_h17s1"]
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_je7p5"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fm80t"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gx1jg"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_h17s1"]
-states/fall/node = SubResource("AnimationNodeBlendSpace2D_qek5x")
-states/fall/position = Vector2(519, 77)
-states/idle/node = SubResource("AnimationNodeBlendSpace2D_5gtgg")
-states/idle/position = Vector2(361, 43)
-states/jump/node = SubResource("AnimationNodeBlendSpace2D_h17s1")
-states/jump/position = Vector2(434, 126)
-states/run/node = SubResource("AnimationNodeBlendSpace2D_je7p5")
-states/run/position = Vector2(302, 151)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_fm80t"), "idle", "fall", SubResource("AnimationNodeStateMachineTransition_gx1jg")]
+[sub_resource type="RectangleShape2D" id="Rectangle_sword"]
+size = Vector2(81, 35)
 
 [node name="Player" type="CharacterBody2D" unique_id=277777340 groups=["player"]]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_8afob")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=613211201]
+[node name="Visuals" type="Node2D" parent="."]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=2071888412]
-position = Vector2(22.000008, 54.00003)
-scale = Vector2(0.675, 0.5634328)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals"]
+position = Vector2(0, 2)
+scale = Vector2(0.075, 0.075)
 sprite_frames = SubResource("SpriteFrames_fdm2o")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1130269838]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_c2fln")
 
-[node name="AttackOrigin" type="Node2D" parent="." unique_id=1801644279]
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("11_health")
 
-[node name="HitboxComponent" type="Area2D" parent="AttackOrigin" unique_id=1213008871]
-script = ExtResource("10_h17s1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackOrigin/HitboxComponent" unique_id=756321414]
-
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=254612619]
+[node name="HurtboxComponent" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
 script = ExtResource("9_5gtgg")
+health_component = NodePath("../HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=617343406]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CapsuleShape2D_c2fln")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2114734437]
+[node name="AttackOrigin" type="Node2D" parent="."]
+
+[node name="SwordHitbox" type="Area2D" parent="AttackOrigin" node_paths=PackedStringArray("source")]
+position = Vector2(48, 0)
+collision_layer = 8
+collision_mask = 64
+monitoring = false
+monitorable = false
+script = ExtResource("10_h17s1")
+attack_data = ExtResource("12_attack")
+source = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackOrigin/SwordHitbox"]
+shape = SubResource("Rectangle_sword")
+
+[node name="SwordArc" type="Polygon2D" parent="AttackOrigin"]
+visible = false
+color = Color(0.58, 0.94, 1, 0.83)
+polygon = PackedVector2Array(10, -13, 40, -28, 67, -23, 86, -6, 90, 2, 82, 12, 58, 19, 39, 17, 63, 8, 72, 0, 56, -12, 35, -16)
+
+[node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 script = ExtResource("3_gmlin")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=380091484]
-libraries/ = SubResource("AnimationLibrary_5gtgg")
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1620450586]
-tree_root = SubResource("AnimationNodeStateMachine_h17s1")
-parameters/fall/blend_position = Vector2(0, 0)
-parameters/idle/blend_position = Vector2(0, 0)
-parameters/jump/blend_position = Vector2(0, 0)
-parameters/run/blend_position = Vector2(0, 0)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_combat")
